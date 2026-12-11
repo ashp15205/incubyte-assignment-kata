@@ -76,6 +76,14 @@ describe('Events API (/api/events)', () => {
 
       expect(dupRes.status).toBe(409);
       expect(dupRes.body.error).toMatch(/code/i);
+
+      // Case-insensitive eventCode normalization prevents "rock-01" colliding with "ROCK-01"
+      const lowerDupRes = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ ...payload, eventCode: ' rock-01 ', name: 'Lowercase Rock' });
+
+      expect(lowerDupRes.status).toBe(409);
     });
 
     it('rejects negative price, negative seats, or fractional seats with 400', async () => {
@@ -195,6 +203,19 @@ describe('Events API (/api/events)', () => {
           seatsAvailable: 120,
         });
 
+      await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          eventCode: 'OLD-JAZZ',
+          name: 'Past Jazz Night',
+          venue: 'Pune',
+          category: 'concert',
+          dateTime: pastDate(5),
+          ticketPrice: 500,
+          seatsAvailable: 10,
+        });
+
       const byCategory = await request(app)
         .get('/api/events/search?category=concert')
         .set('Authorization', `Bearer ${userToken}`);
@@ -311,6 +332,17 @@ describe('Events API (/api/events)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ name: 'Ghost' });
       expect(missingUpdate.status).toBe(404);
+
+      const getOneOk = await request(app)
+        .get(`/api/events/${ev1.body.id}`)
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(getOneOk.status).toBe(200);
+      expect(getOneOk.body.eventCode).toBe('EV-1');
+
+      const getOneMissing = await request(app)
+        .get('/api/events/non-existent-id')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(getOneMissing.status).toBe(404);
     });
 
     it('allows admin to delete an event and blocks non-admin', async () => {
