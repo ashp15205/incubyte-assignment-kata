@@ -52,11 +52,11 @@ export function AuthPage() {
         <div className="flex flex-col justify-between bg-blue-600 p-8 text-white md:col-span-5">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-200">
-              KATA · काता // ACCESS
+              KATA · काटा // ACCESS
             </p>
             <div className="mt-5 flex items-baseline gap-2.5">
               <h1 className="font-display text-3xl font-bold tracking-tight">Kata</h1>
-              <span className="font-hindi text-lg font-semibold text-blue-200">काता</span>
+              <span className="font-hindi text-lg font-semibold text-blue-200">काटा</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-blue-50">
               Sign in as an <strong className="text-white">Attendee</strong> to book passes, or as

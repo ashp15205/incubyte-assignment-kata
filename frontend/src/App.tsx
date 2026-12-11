@@ -62,7 +62,7 @@ export function AppRoutes() {
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 border-x border-zinc-200 px-6 py-4 text-xs text-zinc-600">
           <div>
             <span className="font-display font-extrabold text-zinc-950">Kata</span> ·{' '}
-            <span className="font-hindi font-semibold text-blue-600">काता</span> — Event Ticket
+            <span className="font-hindi font-semibold text-blue-600">काटा</span> — Event Ticket
             Booking System
           </div>
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">

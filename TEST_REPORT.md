@@ -1,6 +1,6 @@
-# Test & Code Quality Report — Kata · काता
+# Test & Code Quality Report — Kata · काटा
 
-**Project:** Event Ticket Booking System (`Kata · काता`)  
+**Project:** Event Ticket Booking System (`Kata · काटा`)  
 **Verification Status:** All **48 / 48** automated tests passing · TypeScript strict check clean · Production bundles clean
 
 ---
@@ -79,7 +79,7 @@
 - Unit test for `createRateLimiter` verifying `429 Too Many Requests` enforcement after threshold
 
 ### Frontend (`frontend/tests/`)
-- `HomePage`: renders `Kata · काता` branding, Hindi subtitle, and platform pillars
+- `HomePage`: renders `Kata · काटा` branding, Hindi subtitle, and platform pillars
 - `EventCard`: renders event details, disables `Book` when sold out or started, and shows `Organizer View` for admin accounts
 - `BookingModal`: computes live total price, submits valid ticket counts, validates invalid/excess counts inline, and supports `+`/`-` stepper buttons
 - `SearchFilterBar`: submits filter criteria and resets cleanly

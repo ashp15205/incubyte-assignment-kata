@@ -1,6 +1,6 @@
 <div align="center">
 
-# Kata · काता
+# Kata · काटा
 
 ### Event Ticket Booking System - Atomic Inventory, Anti-Scalping Guardrails & Scannable M-Tickets
 
@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-2563EB?style=flat-square&logo=typescript&logoColor=white)](./backend/tsconfig.json)
 [![Architecture](https://img.shields.io/badge/Architecture-SOLID%20%2B%20TDD-09090B?style=flat-square)](#-architecture--solid-design)
 
-**Kata · काता (अभ्यास)** is a full-stack Event Ticket Booking platform engineered with **Red-Green-Refactor TDD**, **SOLID layered TypeScript**, **atomic database transactions**, and an editorial **Electric Cobalt (`#2563EB`) · White · Jet Black** dot-matrix UI.
+**Kata · काटा (अभ्यास)** is a full-stack Event Ticket Booking platform engineered with **Red-Green-Refactor TDD**, **SOLID layered TypeScript**, **atomic database transactions**, and an editorial **Electric Cobalt (`#2563EB`) · White · Jet Black** dot-matrix UI.
 
 [Architecture](#-architecture--solid-design) · [Key Engineering Decisions](#-product-decisions--edge-cases-resolved) · [Quick Start](#-local-setup) · [API Reference](#-api-endpoints) · [Screenshots](#-screenshots) · [Test Report](./TEST_REPORT.md)
 
@@ -219,7 +219,7 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the complete **48-test** breakdown (`
 ### How I Used AI
 - Brainstormed the layered SOLID repository/service architecture, Prisma schema (`User`, `Event`, `Booking`), and edge-case/anti-scalping resolutions.
 - Followed a strict **Red-Green-Refactor** workflow: wrote failing Supertest integration tests for Auth, Events, Bookings, concurrency races, and the 4-ticket per-user cap first, verified failures, then implemented minimal code to turn each suite green.
-- Designed and built the `Kata · काता` frontend using an architectural-rails and dot-matrix design system (`DM Sans`, `Space Grotesk`, `Space Mono`, `Noto Sans Devanagari`) alongside real-world ticketing ideation (city filter chips, scannable QR M-Ticket pass stubs, organizer vs. attendee role separation), plus React Testing Library tests.
+- Designed and built the `Kata · काटा` frontend using an architectural-rails and dot-matrix design system (`DM Sans`, `Space Grotesk`, `Space Mono`, `Noto Sans Devanagari`) alongside real-world ticketing ideation (city filter chips, scannable QR M-Ticket pass stubs, organizer vs. attendee role separation), plus React Testing Library tests.
 - Added the GitHub Actions CI pipeline and documentation.
 
 ### Reflection

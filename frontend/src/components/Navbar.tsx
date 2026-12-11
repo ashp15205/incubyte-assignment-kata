@@ -24,7 +24,7 @@ export function Navbar() {
             <span className="font-display text-lg font-bold tracking-tight text-zinc-950">
               Kata
             </span>
-            <span className="font-hindi text-xs font-bold text-blue-600">काता</span>
+            <span className="font-hindi text-xs font-bold text-blue-600">काटा</span>
           </div>
         </Link>
 

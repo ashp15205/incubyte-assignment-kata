@@ -65,7 +65,7 @@ export function EventsDashboard() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-blue-600">
               <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
-              <span>LIVE SHOWS · काता</span>
+              <span>LIVE SHOWS · काटा</span>
             </div>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
               Upcoming Events{' '}

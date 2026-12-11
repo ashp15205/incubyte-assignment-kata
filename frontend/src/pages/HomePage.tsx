@@ -46,7 +46,7 @@ export function HomePage() {
       {/* Announcement Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 border-b border-zinc-200 bg-blue-50 px-4 py-2 text-center font-mono text-[11px] text-zinc-900">
         <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
-        <span>KATA · काता — Live Concerts, Theatre, Conferences &amp; Sports Across India</span>
+        <span>KATA · काटा — Live Concerts, Theatre, Conferences &amp; Sports Across India</span>
         <Link
           to={user ? '/events' : '/auth'}
           className="inline-flex items-center gap-1 font-bold text-blue-600 underline underline-offset-4 hover:text-zinc-950"
@@ -63,7 +63,7 @@ export function HomePage() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-blue-50 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-600 shadow-sm">
               <Sparkles className="h-3.5 w-3.5 text-blue-600" />
-              <span>Kata · काता // Event Ticket Booking System</span>
+              <span>Kata · काटा // Event Ticket Booking System</span>
             </div>
 
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-zinc-950 sm:text-6xl">
