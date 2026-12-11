@@ -103,7 +103,20 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summa
 
 ## Screenshots
 
-> Add screenshots of the Kata Homepage (`/`), Login/Register split card, Events Dashboard (`/events`), Booking Modal, My Bookings M-Ticket stubs (`/bookings`), and Organizer Console (`/admin`).
+### 1. Homepage (`/`)
+![Kata Homepage](./screenshots/01-homepage.png)
+
+### 2. Events Dashboard (`/events`)
+![Events Dashboard](./screenshots/02-events-dashboard.png)
+
+### 3. Booking Modal
+![Booking Modal](./screenshots/03-booking-modal.png)
+
+### 4. My Bookings & M-Ticket QR Pass Modal (`/bookings`)
+![My Bookings & M-Ticket QR Pass Modal](./screenshots/04-my-bookings-qr.png)
+
+### 5. Admin Console (`/admin`)
+![Admin Console](./screenshots/05-admin-console.png)
 
 ## My AI Usage
 
