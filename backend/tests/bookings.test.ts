@@ -123,61 +123,61 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
       const { token: adminToken } = await createTestUser('admin');
       const { token: user1Token } = await createTestUser('user', 'c1');
       const { token: user2Token } = await createTestUser('user', 'c2');
-      const event = await seedEvent(adminToken, { seatsAvailable: 10 });
+      const event = await seedEvent(adminToken, { seatsAvailable: 6 });
 
       const [res1, res2] = await Promise.all([
         request(app)
           .post(`/api/events/${event.id}/book`)
           .set('Authorization', `Bearer ${user1Token}`)
-          .send({ tickets: 6 }),
+          .send({ tickets: 4 }),
         request(app)
           .post(`/api/events/${event.id}/book`)
           .set('Authorization', `Bearer ${user2Token}`)
-          .send({ tickets: 6 }),
+          .send({ tickets: 4 }),
       ]);
 
       const statuses = [res1.status, res2.status].sort();
       expect(statuses).toEqual([201, 400]);
 
       const finalEvent = await prisma.event.findUnique({ where: { id: event.id } });
-      expect(finalEvent?.seatsAvailable).toBe(4);
+      expect(finalEvent?.seatsAvailable).toBe(2);
     });
 
-    it('enforces per-user per-event ticket cap (max 10) across multiple bookings and restores allowance on cancel', async () => {
+    it('enforces per-user per-event ticket cap (max 4) across multiple bookings and restores allowance on cancel', async () => {
       const { token: adminToken } = await createTestUser('admin');
       const { token: userToken } = await createTestUser('user');
       const event = await seedEvent(adminToken, { seatsAvailable: 50 });
 
-      // Single request > 10 is rejected
+      // Single request > 4 is rejected
       const tooMany = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 11 });
+        .send({ tickets: 5 });
       expect(tooMany.status).toBe(400);
-      expect(tooMany.body.error).toMatch(/limit|maximum|10/i);
+      expect(tooMany.body.error).toMatch(/limit|maximum|4/i);
 
-      // Book 6, then 4 (total 10 allowed)
+      // Book 2, then 2 (total 4 allowed)
       const first = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 6 });
+        .send({ tickets: 2 });
       expect(first.status).toBe(201);
 
       const second = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 4 });
+        .send({ tickets: 2 });
       expect(second.status).toBe(201);
 
-      // 11th ticket for same user & event is rejected
-      const eleventh = await request(app)
+      // 5th ticket for same user & event is rejected
+      const fifth = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
         .send({ tickets: 1 });
-      expect(eleventh.status).toBe(400);
-      expect(eleventh.body.error).toMatch(/limit|maximum|10/i);
+      expect(fifth.status).toBe(400);
+      expect(fifth.body.error).toMatch(/limit|maximum|4/i);
 
-      // Cancelling the 4-ticket booking restores allowance
+      // Cancelling the 2-ticket booking restores allowance
       await request(app)
         .post(`/api/bookings/${second.body.id}/cancel`)
         .set('Authorization', `Bearer ${userToken}`);
@@ -185,7 +185,7 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
       const retry = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 3 });
+        .send({ tickets: 2 });
       expect(retry.status).toBe(201);
     });
   });

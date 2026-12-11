@@ -191,6 +191,7 @@ describe('Service Unit Tests (SOLID DIP/LSP with In-Memory Fakes)', () => {
     });
 
     await expect(service.bookTickets('u1', ev.id, 0)).rejects.toThrow(ValidationError);
+    await expect(service.bookTickets('u1', ev.id, 5)).rejects.toThrow(ValidationError);
     await expect(service.bookTickets('u1', 'missing', 1)).rejects.toThrow(NotFoundError);
     await expect(service.addSeats(ev.id, 0)).rejects.toThrow(ValidationError);
     await expect(service.addSeats('missing', 5)).rejects.toThrow(NotFoundError);
