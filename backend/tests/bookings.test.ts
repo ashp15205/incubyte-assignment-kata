@@ -95,6 +95,53 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
       expect(res.status).toBe(400);
       expect(res.body.error).toMatch(/past|started/i);
     });
+
+    it('preserves totalPrice snapshot even if event ticketPrice changes later', async () => {
+      const { token: adminToken } = await createTestUser('admin');
+      const { token: userToken } = await createTestUser('user');
+      const event = await seedEvent(adminToken, { ticketPrice: 500, seatsAvailable: 10 });
+
+      const bookRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 2 });
+      expect(bookRes.status).toBe(201);
+      expect(bookRes.body.totalPrice).toBe(1000);
+
+      await request(app)
+        .put(`/api/events/${event.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ ticketPrice: 1200 });
+
+      const myBookings = await request(app)
+        .get('/api/bookings/me')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(myBookings.body[0].totalPrice).toBe(1000);
+    });
+
+    it('handles concurrent bookings atomically without overselling seats', async () => {
+      const { token: adminToken } = await createTestUser('admin');
+      const { token: user1Token } = await createTestUser('user', 'c1');
+      const { token: user2Token } = await createTestUser('user', 'c2');
+      const event = await seedEvent(adminToken, { seatsAvailable: 10 });
+
+      const [res1, res2] = await Promise.all([
+        request(app)
+          .post(`/api/events/${event.id}/book`)
+          .set('Authorization', `Bearer ${user1Token}`)
+          .send({ tickets: 6 }),
+        request(app)
+          .post(`/api/events/${event.id}/book`)
+          .set('Authorization', `Bearer ${user2Token}`)
+          .send({ tickets: 6 }),
+      ]);
+
+      const statuses = [res1.status, res2.status].sort();
+      expect(statuses).toEqual([201, 400]);
+
+      const finalEvent = await prisma.event.findUnique({ where: { id: event.id } });
+      expect(finalEvent?.seatsAvailable).toBe(4);
+    });
   });
 
   describe('POST /api/events/:id/add-seats (Admin only)', () => {
@@ -201,6 +248,41 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
         .set('Authorization', `Bearer ${userToken}`);
       expect(cancelRes.status).toBe(400);
       expect(cancelRes.body.error).toMatch(/started|past/i);
+    });
+
+    it('blocks admin from cancelling another user booking and prevents concurrent double-cancel', async () => {
+      const { token: adminToken } = await createTestUser('admin');
+      const { token: userToken } = await createTestUser('user');
+      const event = await seedEvent(adminToken, { seatsAvailable: 10 });
+
+      const bookRes = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 4 });
+
+      const adminCancel = await request(app)
+        .post(`/api/bookings/${bookRes.body.id}/cancel`)
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(adminCancel.status).toBe(403);
+
+      const [c1, c2] = await Promise.all([
+        request(app)
+          .post(`/api/bookings/${bookRes.body.id}/cancel`)
+          .set('Authorization', `Bearer ${userToken}`),
+        request(app)
+          .post(`/api/bookings/${bookRes.body.id}/cancel`)
+          .set('Authorization', `Bearer ${userToken}`),
+      ]);
+
+      expect([c1.status, c2.status].sort()).toEqual([200, 400]);
+
+      const finalEvent = await prisma.event.findUnique({ where: { id: event.id } });
+      expect(finalEvent?.seatsAvailable).toBe(10);
+
+      const missingCancel = await request(app)
+        .post('/api/bookings/non-existent-booking/cancel')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(missingCancel.status).toBe(404);
     });
   });
 });

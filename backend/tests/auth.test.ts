@@ -51,6 +51,58 @@ describe('Auth API (/api/auth)', () => {
       expect(res.status).toBe(400);
       expect(res.body.error).toBeTypeOf('string');
     });
+
+    it('prevents privilege escalation when role=admin is passed during registration', async () => {
+      const res = await request(app).post('/api/auth/register').send({
+        name: 'Sneaky User',
+        email: 'sneaky@example.com',
+        password: 'password123',
+        role: 'admin',
+      });
+
+      expect(res.status).toBe(201);
+      expect(res.body.user.role).toBe('user');
+    });
+
+    it('normalizes email whitespace and casing across register and login', async () => {
+      const regRes = await request(app).post('/api/auth/register').send({
+        name: 'Case Tester',
+        email: '  CaseUser@Example.COM ',
+        password: 'password123',
+      });
+      expect(regRes.status).toBe(201);
+      expect(regRes.body.user.email).toBe('caseuser@example.com');
+
+      const loginRes = await request(app).post('/api/auth/login').send({
+        email: 'CASEUSER@example.com',
+        password: 'password123',
+      });
+      expect(loginRes.status).toBe(200);
+      expect(loginRes.body.token).toBeTypeOf('string');
+    });
+  });
+
+  describe('Middleware & Error Handling', () => {
+    it('returns 400 JSON error for malformed JSON payloads', async () => {
+      const res = await request(app)
+        .post('/api/auth/login')
+        .set('Content-Type', 'application/json')
+        .send('{ bad json');
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBeTypeOf('string');
+    });
+
+    it('returns 401 for malformed or invalid Bearer tokens and 404 for unknown routes', async () => {
+      const invalidAuth = await request(app)
+        .get('/api/events')
+        .set('Authorization', 'Bearer invalid.jwt.token');
+      expect(invalidAuth.status).toBe(401);
+
+      const unknownRoute = await request(app).get('/api/does-not-exist');
+      expect(unknownRoute.status).toBe(404);
+      expect(unknownRoute.body.error).toBeTypeOf('string');
+    });
   });
 
   describe('POST /api/auth/login', () => {

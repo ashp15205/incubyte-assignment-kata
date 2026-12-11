@@ -77,6 +77,38 @@ describe('Events API (/api/events)', () => {
       expect(dupRes.status).toBe(409);
       expect(dupRes.body.error).toMatch(/code/i);
     });
+
+    it('rejects negative price, negative seats, or fractional seats with 400', async () => {
+      const { token } = await createTestUser('admin');
+
+      const badPrice = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+          eventCode: 'BAD-1',
+          name: 'Bad Price',
+          venue: 'Pune',
+          category: 'concert',
+          dateTime: futureDate(5),
+          ticketPrice: -10,
+          seatsAvailable: 20,
+        });
+      expect(badPrice.status).toBe(400);
+
+      const badSeats = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+          eventCode: 'BAD-2',
+          name: 'Bad Seats',
+          venue: 'Pune',
+          category: 'concert',
+          dateTime: futureDate(5),
+          ticketPrice: 100,
+          seatsAvailable: 5.5,
+        });
+      expect(badSeats.status).toBe(400);
+    });
   });
 
   describe('GET /api/events & GET /api/events/search', () => {
@@ -183,6 +215,35 @@ describe('Events API (/api/events)', () => {
       expect(byDateRange.status).toBe(200);
       expect(byDateRange.body).toHaveLength(1);
       expect(byDateRange.body[0].eventCode).toBe('JAZZ-01');
+
+      // Case-insensitive search and empty query params ignored gracefully
+      const caseInsensitive = await request(app)
+        .get('/api/events/search?name=jazz&venue=pune&minPrice=&maxPrice=&startDate=&endDate=')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(caseInsensitive.status).toBe(200);
+      expect(caseInsensitive.body).toHaveLength(1);
+      expect(caseInsensitive.body[0].eventCode).toBe('JAZZ-01');
+
+      // Date-only endDate (YYYY-MM-DD) includes events later that same day
+      const jazzDate = new Date(futureDate(5)).toISOString().slice(0, 10);
+      const sameDayEnd = await request(app)
+        .get(`/api/events/search?endDate=${jazzDate}`)
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(sameDayEnd.status).toBe(200);
+      expect(sameDayEnd.body.some((e: { eventCode: string }) => e.eventCode === 'JAZZ-01')).toBe(
+        true
+      );
+
+      // Inverted ranges return 400
+      const invertedPrice = await request(app)
+        .get('/api/events/search?minPrice=1000&maxPrice=200')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(invertedPrice.status).toBe(400);
+
+      const invertedDate = await request(app)
+        .get(`/api/events/search?startDate=${futureDate(10)}&endDate=${futureDate(2)}`)
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(invertedDate.status).toBe(400);
     });
   });
 
@@ -229,6 +290,27 @@ describe('Events API (/api/events)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ eventCode: 'EV-2' });
       expect(updateDup.status).toBe(409);
+
+      // Keeping its own eventCode is allowed
+      const updateSameCode = await request(app)
+        .put(`/api/events/${ev1.body.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ eventCode: 'EV-1', venue: 'Updated Hall A' });
+      expect(updateSameCode.status).toBe(200);
+      expect(updateSameCode.body.venue).toBe('Updated Hall A');
+
+      // Empty update payload or missing event ID
+      const emptyUpdate = await request(app)
+        .put(`/api/events/${ev1.body.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({});
+      expect(emptyUpdate.status).toBe(400);
+
+      const missingUpdate = await request(app)
+        .put('/api/events/non-existent-id')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ name: 'Ghost' });
+      expect(missingUpdate.status).toBe(404);
     });
 
     it('allows admin to delete an event and blocks non-admin', async () => {
