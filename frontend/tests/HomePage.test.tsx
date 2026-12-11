@@ -5,7 +5,7 @@ import { AuthProvider } from '../src/context/AuthContext';
 import { HomePage } from '../src/pages/HomePage';
 
 describe('HomePage', () => {
-  it('renders Kata branding, Hindi subtitle, and craftsmanship pillars', () => {
+  it('renders Kata branding, Hindi subtitle, and platform highlights', () => {
     render(
       <MemoryRouter>
         <AuthProvider>
@@ -14,8 +14,8 @@ describe('HomePage', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/live experiences,/i)).toBeInTheDocument();
-    expect(screen.getByText(/10-Ticket Per-User Cap/i)).toBeInTheDocument();
-    expect(screen.getByText(/Zero-Oversell Seat Locking/i)).toBeInTheDocument();
+    expect(screen.getByText(/book live shows,/i)).toBeInTheDocument();
+    expect(screen.getByText(/Digital M-Tickets in Seconds/i)).toBeInTheDocument();
+    expect(screen.getByText(/Up to 10 Tickets Per Guest/i)).toBeInTheDocument();
   });
 });

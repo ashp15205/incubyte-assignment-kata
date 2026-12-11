@@ -62,11 +62,11 @@ export function AppRoutes() {
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 border-x border-zinc-200 px-6 py-4 text-xs text-zinc-500">
           <div>
             <span className="font-display font-bold text-black">Kata</span> ·{' '}
-            <span className="font-hindi font-medium text-sage-deep">काता</span> — Live Event
-            Ticketing
+            <span className="font-hindi font-medium text-sage-deep">काता</span> — Event Ticket
+            Booking System
           </div>
           <span className="font-mono text-[11px]">
-            TDD (Red-Green-Refactor) · SOLID · Atomic Transactions
+            Concerts · Conferences · Sports · Theatre
           </span>
         </div>
       </footer>

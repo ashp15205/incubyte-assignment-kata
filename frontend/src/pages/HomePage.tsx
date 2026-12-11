@@ -1,35 +1,35 @@
-import { ArrowRight, Lock, ShieldCheck, Sparkles, Ticket, Zap } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ShieldCheck, Sparkles, Ticket, Undo2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const craftPillars = [
+const platformHighlights = [
   {
-    icon: Lock,
-    tag: '01 · ATOMICITY',
-    title: 'Zero-Oversell Seat Locking',
-    titleHi: 'सटीक सीट आरक्षण',
-    desc: 'Every reservation executes inside a database transaction with conditional seat guards—concurrent requests never double-sell.',
+    icon: Ticket,
+    tag: '01 · INSTANT PASSES',
+    title: 'Digital M-Tickets in Seconds',
+    titleHi: 'त्वरित डिजिटल पास',
+    desc: 'Confirm your seats and get your M-Ticket pass code immediately in My Bookings—ready for entry at the venue gate.',
   },
   {
     icon: ShieldCheck,
-    tag: '02 · ANTI-SCALPING',
-    title: '10-Ticket Per-User Cap',
+    tag: '02 · FAIR ACCESS',
+    title: 'Up to 10 Tickets Per Guest',
     titleHi: 'निष्पक्ष टिकट सीमा',
-    desc: 'Built like District & BookMyShow: active confirmed tickets are capped at 10 per attendee per show, restoring automatically on cancel.',
+    desc: 'Fair per-account booking limits stop hoarding on high-demand concerts and match nights so real fans get seats.',
   },
   {
-    icon: Ticket,
-    tag: '03 · M-TICKET PASSES',
-    title: 'Price-Locked Digital Stubs',
-    titleHi: 'सुरक्षित डिजिटल पास',
-    desc: 'Ticket prices are snapshotted at checkout. View pass codes, copy M-Ticket IDs, and cancel before curtain rise.',
+    icon: CalendarCheck,
+    tag: '03 · PRICE LOCKED',
+    title: 'Guaranteed Checkout Price',
+    titleHi: 'निश्चित मूल्य गारंटी',
+    desc: 'The ticket price you see at checkout is locked on your pass—even if later release tiers change.',
   },
   {
-    icon: Zap,
-    tag: '04 · ROLE CLARITY',
-    title: 'Organizer vs. Attendee Flow',
-    titleHi: 'स्पष्ट भूमिका विभाजन',
-    desc: 'Organizers manage events, pricing, and +seat batches in the Admin Console—separated cleanly from attendee checkout.',
+    icon: Undo2,
+    tag: '04 · FLEXIBLE PLANS',
+    title: 'Hassle-Free Pre-Show Cancel',
+    titleHi: 'आसान रद्दीकरण',
+    desc: 'Plans changed? Cancel any confirmed booking right up until showtime and release your seats back instantly.',
   },
 ];
 
@@ -41,37 +41,38 @@ export function HomePage() {
       {/* Announcement Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 border-b border-zinc-200 bg-sage-soft px-4 py-2 text-center font-mono text-[11px] text-zinc-800">
         <span className="inline-block h-1.5 w-1.5 rounded-full bg-charcoal" />
-        <span>KATA · काता — Atomic Ticketing Engine &amp; 10-Ticket Anti-Scalping Live</span>
+        <span>KATA · काता — Live Concerts, Theatre, Conferences &amp; Sports Across India</span>
         <Link
           to={user ? '/events' : '/auth'}
           className="inline-flex items-center gap-1 font-bold text-black underline underline-offset-4 hover:text-sage-deep"
         >
-          <span>{user ? 'Open Events' : 'Try Demo'}</span>
+          <span>{user ? 'Browse Shows' : 'Sign In'}</span>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
-      {/* Editorial Hero (wafer.ai contrast + context.dev dot-matrix) */}
+      {/* Editorial Hero */}
       <section className="bg-dot-charcoal relative overflow-hidden border-b border-zinc-200 px-6 py-16 text-white sm:px-12 sm:py-24">
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-sage/40 bg-white/5 px-3.5 py-1 font-mono text-[11px] uppercase tracking-widest text-sage">
             <Sparkles className="h-3 w-3" />
-            <span>Kata · काता // Software Craftsmanship</span>
+            <span>Kata · काता // Event Ticket Booking System</span>
           </div>
 
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl">
-            Live experiences,
+            Book live shows,
             <br />
-            <span className="text-sage">engineered with craft.</span>
+            <span className="text-sage">without the chaos.</span>
           </h1>
 
           <p className="mt-4 font-hindi text-lg font-medium text-zinc-300 sm:text-xl">
-            काता — कला, संगीत और खेल आयोजनों की पारदर्शी टिकट बुकिंग प्रणाली।
+            काता — संगीत, नाटक, खेल और सम्मेलनों के लिए आपका भरोसेमंद टिकट मंच।
           </p>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Discover curated concerts, craftsmanship summits, stadium clashes, and theatre across
-            India—powered by Red-Green-Refactor TDD, SOLID TypeScript, and atomic inventory.
+            Discover upcoming concerts, stadium clashes, stage theatre, and summits across Pune,
+            Mumbai, Ahmedabad, Bengaluru, and Jaipur. Real-time seat availability, instant M-Tickets,
+            and simple cancellations.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -93,50 +94,48 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Bottom Architectural Telemetry Strip */}
+        {/* Bottom Platform Telemetry Strip */}
         <div className="mt-14 grid grid-cols-2 gap-4 border-t border-zinc-800 pt-8 sm:grid-cols-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              Architecture
-            </p>
-            <p className="mt-1 font-display text-xl font-bold text-white">SOLID + DIP</p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Cities</p>
+            <p className="mt-1 font-display text-xl font-bold text-white">5+ Hubs</p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              Booking Guard
+              Booking Limit
             </p>
-            <p className="mt-1 font-display text-xl font-bold text-sage">Max 10 / User</p>
+            <p className="mt-1 font-display text-xl font-bold text-sage">Up to 10 / Guest</p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              Concurrency
+              Entry Pass
             </p>
-            <p className="mt-1 font-display text-xl font-bold text-white">Atomic TX</p>
+            <p className="mt-1 font-display text-xl font-bold text-white">Instant M-Ticket</p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              Methodology
+              Categories
             </p>
-            <p className="mt-1 font-display text-xl font-bold text-sage">TDD Kata</p>
+            <p className="mt-1 font-display text-xl font-bold text-sage">4 Live Genres</p>
           </div>
         </div>
       </section>
 
-      {/* Craftsmanship Pillars Grid */}
+      {/* Platform Experience Grid */}
       <section className="border-b border-zinc-200 px-6 py-14 sm:px-12">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-sage-deep">
-              BUILT AROUND REAL TICKETING · शिल्प सिद्धांत
+              WHY BOOK WITH KATA · काता क्यों चुनें
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-black sm:text-3xl">
-              Designed like District &amp; BookMyShow. Tested like an XP Kata.
+              Seamless from seat selection to venue entry.
             </h2>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 md:grid-cols-2">
-          {craftPillars.map((item) => {
+          {platformHighlights.map((item) => {
             const Icon = item.icon;
             return (
               <div key={item.tag} className="bg-white p-6 sm:p-8">
