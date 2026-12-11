@@ -103,8 +103,8 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
                 onClick={() => triggerFilter({ ...filters, venue: city })}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                   active
-                    ? 'border-blue-600 bg-blue-50 text-blue-700'
-                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-blue-400'
+                    ? 'border-blue-600 bg-blue-50 text-blue-600'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-blue-600'
                 }`}
               >
                 {city || 'All Cities'}

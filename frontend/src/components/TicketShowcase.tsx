@@ -66,28 +66,28 @@ export function TicketShowcase() {
 
   return (
     <div className="relative mx-auto w-full max-w-md select-none">
-      {/* Cobalt + Incubyte Teal Glow Backdrop */}
-      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/15 via-incubyte-cyan/15 to-incubyte-lime/20 blur-2xl" />
+      {/* Subtle Incubyte Mint + Lime Glow Backdrop */}
+      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/15 via-sky-400/10 to-indigo-500/15 blur-2xl" />
 
       {/* Back Stacked Ghost Card */}
-      <div className="absolute -right-2.5 top-3 h-full w-full rounded-3xl border border-[#CFD6DC] bg-incubyte-mint transition-all duration-500" />
+      <div className="absolute -right-2.5 top-3 h-full w-full rounded-3xl border border-zinc-200 bg-blue-50 transition-all duration-500" />
 
       {/* Main Floating Animated M-Ticket */}
-      <div className="animate-float-slow relative overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#014D43]">
+      <div className="animate-float-slow relative overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB]">
         {/* Shimmer Sweep Across Incubyte Teal Header */}
-        <div className="relative overflow-hidden border-b border-zinc-200 bg-incubyte-teal px-5 py-4 text-white">
-          <div className="animate-shimmer-slide pointer-events-none absolute inset-y-0 w-1/3 skew-x-12 bg-gradient-to-r from-transparent via-incubyte-lime/30 to-transparent" />
+        <div className="relative overflow-hidden border-b border-zinc-200 bg-blue-600 px-5 py-4 text-white">
+          <div className="animate-shimmer-slide pointer-events-none absolute inset-y-0 w-1/3 skew-x-12 bg-gradient-to-r from-transparent via-blue-500/25 to-transparent" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-incubyte-lime text-zinc-950">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-white">
                 <Ticket className="h-4 w-4" />
               </span>
               <span className="font-mono text-xs font-bold tracking-wider text-white">
                 {current.code}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-incubyte-lime px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-zinc-950">
-              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-incubyte-teal" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-blue-700">
+              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-blue-600" />
               M-TICKET LIVE
             </span>
           </div>
@@ -102,7 +102,7 @@ export function TicketShowcase() {
               </h3>
               <div className="mt-2 space-y-1 text-xs text-zinc-600">
                 <p className="flex items-center gap-1.5 font-medium">
-                  <MapPin className="h-3.5 w-3.5 text-incubyte-teal" />
+                  <MapPin className="h-3.5 w-3.5 text-blue-600" />
                   {current.city}
                 </p>
                 <p className="flex items-center gap-1.5 font-mono text-[11px]">
@@ -118,9 +118,9 @@ export function TicketShowcase() {
           </div>
 
           {/* Live Animated Seat-Matrix Grid */}
-          <div className="mt-4 rounded-2xl border border-[#CFD6DC] bg-dot-cobalt p-3.5">
+          <div className="mt-4 rounded-2xl border border-zinc-200 bg-dot-cobalt p-3.5">
             <div className="mb-2 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
-              <span className="inline-flex items-center gap-1 text-incubyte-teal">
+              <span className="inline-flex items-center gap-1 text-blue-600">
                 <Sparkles className="h-3 w-3" />
                 Live Seat Matrix
               </span>
@@ -137,10 +137,10 @@ export function TicketShowcase() {
                     key={idx}
                     className={`h-2.5 w-full rounded-sm transition-all duration-300 ${
                       isActivePulse
-                        ? 'scale-125 bg-incubyte-teal shadow-[0_0_8px_rgba(1,77,67,0.75)]'
+                        ? 'scale-125 bg-blue-500 ring-1 ring-blue-600'
                         : isBooked
                           ? 'bg-zinc-300'
-                          : 'bg-blue-500/80'
+                          : 'bg-blue-400/75'
                     }`}
                   />
                 );
@@ -150,7 +150,7 @@ export function TicketShowcase() {
         </div>
 
         {/* Perforated Stub with Laser Scanner Sweep + Real Scannable QR */}
-        <div className="relative border-t-2 border-dashed border-zinc-200 bg-incubyte-mint/70 px-5 py-4">
+        <div className="relative border-t-2 border-dashed border-zinc-200 bg-zinc-50 px-5 py-4">
           <div className="animate-scan-sweep pointer-events-none absolute inset-x-4 h-0.5 bg-gradient-to-r from-transparent via-blue-600 to-transparent shadow-[0_0_10px_#2563EB]" />
 
           <div className="flex items-center justify-between">
@@ -159,7 +159,7 @@ export function TicketShowcase() {
                 Scannable Gate Pass
               </p>
               <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-zinc-950">
-                <CheckCircle2 className="h-4 w-4 text-incubyte-teal" />
+                <CheckCircle2 className="h-4 w-4 text-blue-600" />
                 {current.passId}
               </p>
             </div>
@@ -179,7 +179,7 @@ export function TicketShowcase() {
             aria-label={`Preview ${pass.title}`}
             onClick={() => setActiveIndex(idx)}
             className={`h-2 rounded-full transition-all duration-300 ${
-              idx === activeIndex ? 'w-7 bg-incubyte-teal' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+              idx === activeIndex ? 'w-7 bg-blue-600' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
             }`}
           />
         ))}

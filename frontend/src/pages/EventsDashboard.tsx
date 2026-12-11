@@ -63,11 +63,11 @@ export function EventsDashboard() {
       <section className="bg-dot-cobalt mb-6 rounded-3xl border border-zinc-200 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-blue-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-blue-600">
               <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
               <span>LIVE SHOWS · काता</span>
             </div>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
               Upcoming Events{' '}
               <span className="font-hindi font-semibold text-blue-600">· आगामी कार्यक्रम</span>
             </h1>
@@ -85,7 +85,7 @@ export function EventsDashboard() {
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                 Open Seats
               </p>
-              <p className="font-display text-2xl font-extrabold text-blue-600">{totalSeats}</p>
+              <p className="font-display text-2xl font-bold text-blue-600">{totalSeats}</p>
             </div>
             <div className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
@@ -99,7 +99,7 @@ export function EventsDashboard() {
         </div>
 
         {isOrganizer && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 text-xs text-zinc-800">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs text-zinc-800">
             <span className="inline-flex items-center gap-2 font-semibold">
               <ShieldCheck className="h-4 w-4 text-blue-600" />
               Signed in as Organizer (Admin). Ticket purchasing is disabled for organizer accounts.

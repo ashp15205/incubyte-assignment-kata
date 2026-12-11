@@ -420,7 +420,7 @@ export function AdminPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-blue-700">
+                    <span className="rounded border border-zinc-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-blue-600">
                       {ev.eventCode}
                     </span>
                     <span className="text-xs font-medium capitalize text-zinc-500">
@@ -449,7 +449,7 @@ export function AdminPage() {
                         key={preset}
                         type="button"
                         onClick={() => requestAddSeats(ev, preset)}
-                        className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-xs font-bold text-blue-700 hover:bg-blue-600 hover:text-white"
+                        className="rounded-lg border border-zinc-200 bg-blue-50 px-2.5 py-1 font-mono text-xs font-bold text-blue-600 hover:bg-blue-600 hover:text-white"
                       >
                         +{preset}
                       </button>

@@ -47,35 +47,35 @@ export function AuthPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-110px)] max-w-[1240px] items-center justify-center border-x border-zinc-200 bg-dot-grid px-4 py-10">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#014D43] md:grid-cols-12">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB] md:grid-cols-12">
         {/* Left Incubyte Deep Teal + Lime Panel */}
-        <div className="flex flex-col justify-between bg-incubyte-teal p-8 text-white md:col-span-5">
+        <div className="flex flex-col justify-between bg-blue-600 p-8 text-white md:col-span-5">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-incubyte-lime">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-200">
               KATA · काता // ACCESS
             </p>
             <div className="mt-5 flex items-baseline gap-2.5">
               <h1 className="font-display text-3xl font-bold tracking-tight">Kata</h1>
-              <span className="font-hindi text-lg font-semibold text-incubyte-lime">काता</span>
+              <span className="font-hindi text-lg font-semibold text-blue-200">काता</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-incubyte-mint/90">
+            <p className="mt-3 text-sm leading-relaxed text-blue-50">
               Sign in as an <strong className="text-white">Attendee</strong> to book passes, or as
-              an <strong className="text-incubyte-lime">Organizer (Admin)</strong> to manage events
+              an <strong className="text-blue-200">Organizer (Admin)</strong> to manage events
               and seat inventory.
             </p>
           </div>
 
-          <div className="mt-8 space-y-2.5 border-t border-white/20 pt-5 text-xs text-incubyte-mint">
+          <div className="mt-8 space-y-2.5 border-t border-white/20 pt-5 text-xs text-blue-50">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-incubyte-lime" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-200" />
               <span>Up to 4 tickets per guest per show</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-incubyte-lime" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-200" />
               <span>Instant digital M-Ticket passes &amp; QR</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-incubyte-lime" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-200" />
               <span>Easy pre-show cancellations</span>
             </div>
           </div>
@@ -100,9 +100,7 @@ export function AuthPage() {
                 setError(null);
               }}
               className={`rounded-lg py-1.5 text-xs font-bold transition ${
-                mode === 'login'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-zinc-600 hover:text-zinc-950'
+                mode === 'login' ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Login
@@ -203,7 +201,7 @@ export function AuthPage() {
             </button>
           </form>
 
-          <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/70 p-3.5">
+          <div className="mt-6 rounded-2xl border border-zinc-200 bg-blue-50 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-700">
                 Quick Demo Accounts

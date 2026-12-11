@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Calendar, Check, Copy, MapPin, QrCode, Ticket } from 'lucide-react';
+import { AlertTriangle, Calendar, Check, Copy, MapPin, QrCode, Ticket, X } from 'lucide-react';
 import { api } from '../api/client';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { useAuth } from '../context/AuthContext';
@@ -12,6 +12,7 @@ export function MyBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [pendingCancelBooking, setPendingCancelBooking] = useState<BookingItem | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedBooking, setSelectedBooking] = useState<BookingItem | null>(null);
 
@@ -32,11 +33,14 @@ export function MyBookingsPage() {
     void loadBookings();
   }, [loadBookings]);
 
-  const handleCancel = async (bookingId: string) => {
+  const confirmCancel = async () => {
+    if (!pendingCancelBooking) return;
+    const bookingId = pendingCancelBooking.id;
     setCancellingId(bookingId);
     setError(null);
     try {
       await api.cancelBooking(bookingId);
+      setPendingCancelBooking(null);
       await loadBookings();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Cancellation failed');
@@ -80,7 +84,7 @@ export function MyBookingsPage() {
           <div className="grid grid-cols-3 gap-2.5">
             <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Confirmed</p>
-              <p className="font-display text-xl font-bold text-emerald-600">{confirmedCount}</p>
+              <p className="font-display text-xl font-bold text-blue-600">{confirmedCount}</p>
             </div>
             <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Cancelled</p>
@@ -88,7 +92,7 @@ export function MyBookingsPage() {
             </div>
             <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Active ₹</p>
-              <p className="font-display text-xl font-bold text-blue-600">
+              <p className="font-display text-xl font-bold text-zinc-950">
                 ₹{activeSpend.toLocaleString()}
               </p>
             </div>
@@ -104,7 +108,7 @@ export function MyBookingsPage() {
               className={`rounded-full border px-3.5 py-1 text-xs font-semibold capitalize transition ${
                 statusFilter === tab
                   ? 'border-zinc-950 bg-blue-600 text-white'
-                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-blue-400'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-blue-600'
               }`}
             >
               {tab}
@@ -129,7 +133,7 @@ export function MyBookingsPage() {
           ))}
         </div>
       ) : visibleBookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-12 text-center">
           <Ticket className="mx-auto h-10 w-10 text-zinc-400" />
           <p className="mt-3 text-base font-bold text-zinc-900">No bookings yet</p>
           <p className="mt-1 text-sm text-zinc-500">
@@ -154,7 +158,7 @@ export function MyBookingsPage() {
                     <span
                       className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${
                         booking.status === 'confirmed'
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                          ? 'border-emerald-200 bg-blue-50 text-blue-600'
                           : 'border-rose-200 bg-rose-50 text-rose-700'
                       }`}
                     >
@@ -170,14 +174,14 @@ export function MyBookingsPage() {
                           e.stopPropagation();
                           void handleCopyPass(booking.id);
                         }}
-                        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-700 hover:border-blue-600"
+                        className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-600 hover:border-blue-600"
                       >
                         <QrCode className="h-3 w-3" />
                         <span>{passCode}</span>
                         {copiedId === booking.id ? (
                           <Check className="h-3 w-3 text-emerald-700" />
                         ) : (
-                          <Copy className="h-3 w-3 text-blue-500" />
+                          <Copy className="h-3 w-3 text-blue-600" />
                         )}
                       </button>
                     )}
@@ -204,7 +208,7 @@ export function MyBookingsPage() {
                 </div>
 
                 {/* Perforated Ticket Stub */}
-                <div className="flex items-center justify-between gap-4 border-t border-dashed border-zinc-300 bg-blue-50/40 p-5 sm:w-60 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0">
+                <div className="flex items-center justify-between gap-4 border-t border-dashed border-zinc-200 bg-blue-50/40 p-5 sm:w-60 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0">
                   <div className="text-left sm:text-right">
                     <p className="font-mono text-xs text-zinc-600">
                       {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
@@ -221,7 +225,7 @@ export function MyBookingsPage() {
                         e.stopPropagation();
                         setSelectedBooking(booking);
                       }}
-                      className="rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-blue-600 hover:text-blue-600"
+                      className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-blue-600 hover:text-blue-600"
                     >
                       View Pass
                     </button>
@@ -231,11 +235,11 @@ export function MyBookingsPage() {
                         disabled={cancellingId === booking.id}
                         onClick={(e) => {
                           e.stopPropagation();
-                          void handleCancel(booking.id);
+                          setPendingCancelBooking(booking);
                         }}
                         className="rounded-xl border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:border-rose-600 hover:bg-rose-600 hover:text-white disabled:opacity-50"
                       >
-                        {cancellingId === booking.id ? 'Cancelling...' : 'Cancel Booking'}
+                        Cancel Booking
                       </button>
                     )}
                   </div>
@@ -252,6 +256,80 @@ export function MyBookingsPage() {
           attendeeName={user?.name}
           onClose={() => setSelectedBooking(null)}
         />
+      )}
+
+      {/* Cancel Booking Confirmation Modal */}
+      {pendingCancelBooking && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm Booking Cancellation"
+        >
+          <div className="w-full max-w-md rounded-3xl border-2 border-zinc-950 bg-white p-6 shadow-[8px_8px_0px_0px_#E11D48]">
+            <div className="flex items-start justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                  <AlertTriangle className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-zinc-950">
+                    Cancel This Booking?
+                  </h3>
+                  <p className="font-mono text-xs text-zinc-500">
+                    KT-{pendingCancelBooking.id.slice(0, 8).toUpperCase()} ·{' '}
+                    {pendingCancelBooking.event.eventCode}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Close cancel modal"
+                onClick={() => setPendingCancelBooking(null)}
+                className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-3 text-sm text-zinc-700">
+              You are about to cancel{' '}
+              <strong className="text-zinc-950">
+                {pendingCancelBooking.tickets}{' '}
+                {pendingCancelBooking.tickets === 1 ? 'ticket' : 'tickets'}
+              </strong>{' '}
+              for <strong className="text-zinc-950">{pendingCancelBooking.event.name}</strong>.
+            </p>
+
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-xs">
+              <span className="text-zinc-600">Seats released &amp; pass total</span>
+              <span className="font-display text-base font-bold text-zinc-950">
+                {pendingCancelBooking.tickets} seats • ₹
+                {pendingCancelBooking.totalPrice.toLocaleString()}
+              </span>
+            </div>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingCancelBooking(null)}
+                className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-950"
+              >
+                Keep Pass
+              </button>
+              <button
+                type="button"
+                disabled={cancellingId === pendingCancelBooking.id}
+                onClick={() => void confirmCancel()}
+                className="rounded-xl bg-rose-600 px-5 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+              >
+                {cancellingId === pendingCancelBooking.id
+                  ? 'Cancelling...'
+                  : 'Confirm Cancellation'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );

@@ -11,7 +11,7 @@
 
   .bg-dot-cobalt {
     background-color: #f8fafc;
-    background-image: radial-gradient(rgba(37, 99, 235, 0.25) 1.25px, transparent 1.25px);
+    background-image: radial-gradient(rgba(37, 99, 235, 0.24) 1.25px, transparent 1.25px);
     background-size: 14px 14px;
   }
 

@@ -52,7 +52,7 @@ export function EventCard({ event, onBook, isOrganizer = false }: EventCardProps
           </span>
         </div>
 
-        <h3 className="text-lg font-extrabold tracking-tight text-zinc-950 group-hover:text-blue-600">
+        <h3 className="font-display text-lg font-bold tracking-tight text-zinc-950 group-hover:text-blue-600">
           {event.name}
         </h3>
         {event.description && (
@@ -106,7 +106,7 @@ export function EventCard({ event, onBook, isOrganizer = false }: EventCardProps
         {isOrganizer ? (
           <span
             title="Organizers manage inventory in Admin Console instead of booking"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 font-mono text-[11px] font-bold text-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-blue-50 px-3.5 py-2 font-mono text-[11px] font-bold text-blue-600"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             Organizer View

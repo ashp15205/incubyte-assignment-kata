@@ -61,24 +61,24 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
       <div className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB]">
-        <div className="bg-dot-cobalt border-b border-zinc-200 px-6 py-5">
+        <div className="border-b border-zinc-200 bg-blue-600 px-6 py-5 text-white">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-700">
+                <span className="inline-flex items-center gap-1 rounded bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
                   <Ticket className="h-3 w-3" />
                   {event.eventCode}
                 </span>
-                <span className="font-hindi text-xs font-semibold text-zinc-600">टिकट बुकिंग</span>
+                <span className="font-hindi text-xs font-semibold text-blue-50">टिकट बुकिंग</span>
               </div>
-              <h2 className="mt-2 text-xl font-extrabold text-zinc-950">{event.name}</h2>
-              <p className="text-xs text-zinc-600">{event.venue}</p>
+              <h2 className="mt-2 font-display text-xl font-bold text-white">{event.name}</h2>
+              <p className="text-xs text-blue-100">{event.venue}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="rounded-lg border border-zinc-300 bg-white p-1.5 text-zinc-600 transition hover:border-zinc-950 hover:text-zinc-950"
+              className="rounded-lg border border-white/25 bg-white/10 p-1.5 text-white transition hover:bg-white/20"
             >
               <X className="h-4 w-4" />
             </button>
@@ -134,14 +134,14 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
             </p>
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-3">
+          <div className="flex items-center justify-between rounded-2xl border border-zinc-200 bg-blue-50 px-4 py-3">
             <div>
               <p className="text-xs font-semibold text-zinc-700">Total Amount · कुल राशि</p>
               <p className="font-mono text-xs text-zinc-500">
                 {validPreviewCount} × ₹{event.ticketPrice.toLocaleString()}
               </p>
             </div>
-            <span className="font-display text-2xl font-extrabold text-blue-600">
+            <span className="font-display text-2xl font-bold text-blue-600">
               ₹{Number(total).toLocaleString()}
             </span>
           </div>

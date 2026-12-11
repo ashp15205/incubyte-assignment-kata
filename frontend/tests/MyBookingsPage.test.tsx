@@ -106,6 +106,10 @@ describe('MyBookingsPage', () => {
     expect(cancelButtons).toHaveLength(1);
 
     await user.click(cancelButtons[0]);
+    expect(screen.getByRole('dialog', { name: /confirm booking cancellation/i })).toBeInTheDocument();
+    expect(api.cancelBooking).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: /confirm cancellation/i }));
     expect(api.cancelBooking).toHaveBeenCalledWith('bk-1');
   });
 
