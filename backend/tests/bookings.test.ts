@@ -142,6 +142,38 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
       const finalEvent = await prisma.event.findUnique({ where: { id: event.id } });
       expect(finalEvent?.seatsAvailable).toBe(4);
     });
+
+    it('enforces per-user max ticket cap (anti-scalping) and restores allowance on cancel', async () => {
+      const { token: adminToken } = await createTestUser('admin');
+      const { token: userToken } = await createTestUser('user');
+      const event = await seedEvent(adminToken, { seatsAvailable: 50 });
+
+      const first = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 6 });
+      expect(first.status).toBe(201);
+
+      // 6 + 5 = 11 > 10 max per user per event
+      const overCap = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 5 });
+      expect(overCap.status).toBe(400);
+      expect(overCap.body.error).toMatch(/limit|maximum|10/i);
+
+      // Cancelling the first booking restores allowance
+      const cancelRes = await request(app)
+        .post(`/api/bookings/${first.body.id}/cancel`)
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(cancelRes.status).toBe(200);
+
+      const afterCancel = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 5 });
+      expect(afterCancel.status).toBe(201);
+    });
   });
 
   describe('POST /api/events/:id/add-seats (Admin only)', () => {
