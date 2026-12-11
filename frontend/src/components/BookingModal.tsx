@@ -2,7 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Minus, Plus, ShieldCheck, Ticket, X } from 'lucide-react';
 import { EventItem } from '../types';
 
-const MAX_TICKETS_PER_USER = 10;
+const MAX_TICKETS_PER_USER = 4;
 
 interface BookingModalProps {
   event: EventItem;

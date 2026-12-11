@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../src/api/client';
+import { AuthProvider } from '../src/context/AuthContext';
 import { MyBookingsPage } from '../src/pages/MyBookingsPage';
 import { BookingItem } from '../src/types';
 
@@ -88,7 +89,11 @@ describe('MyBookingsPage', () => {
     vi.mocked(api.cancelBooking).mockResolvedValue({ ...mockBookings[0], status: 'cancelled' });
 
     const user = userEvent.setup();
-    render(<MyBookingsPage />);
+    render(
+      <AuthProvider>
+        <MyBookingsPage />
+      </AuthProvider>
+    );
 
     await waitFor(() => {
       expect(screen.getByText('Upcoming Concert')).toBeInTheDocument();
@@ -104,14 +109,24 @@ describe('MyBookingsPage', () => {
     expect(api.cancelBooking).toHaveBeenCalledWith('bk-1');
   });
 
-  it('filters bookings by Confirmed and Cancelled tabs', async () => {
+  it('filters bookings by Confirmed and Cancelled tabs and opens M-Ticket Pass modal', async () => {
     vi.mocked(api.getMyBookings).mockResolvedValue(mockBookings);
     const user = userEvent.setup();
 
-    render(<MyBookingsPage />);
+    render(
+      <AuthProvider>
+        <MyBookingsPage />
+      </AuthProvider>
+    );
     await waitFor(() => {
       expect(screen.getByText('Upcoming Concert')).toBeInTheDocument();
     });
+
+    // Click View Pass to open M-Ticket Pass Modal with QR & pass code
+    await user.click(screen.getAllByRole('button', { name: /view pass/i })[0]);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByLabelText(/qr verification matrix/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /done/i }));
 
     await user.click(screen.getByRole('button', { name: 'cancelled' }));
     expect(screen.getByText('Cancelled Show')).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Pencil, Plus, Trash2, Users, X } from 'lucide-react';
 import { api } from '../api/client';
 import { EventItem } from '../types';
 
@@ -39,8 +39,13 @@ export function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState<EventFormState>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [seatAdditions, setSeatAdditions] = useState<Record<string, string>>({});
+  const [pendingSeatAction, setPendingSeatAction] = useState<{
+    event: EventItem;
+    seats: number;
+  } | null>(null);
+  const [pendingDeleteEvent, setPendingDeleteEvent] = useState<EventItem | null>(null);
+  const [submittingAction, setSubmittingAction] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -79,10 +84,10 @@ export function AdminPage() {
     try {
       if (editingId) {
         await api.updateEvent(editingId, payload);
-        setMessage('Event updated successfully');
+        setMessage(`Updated "${payload.name}" (${payload.eventCode}) successfully.`);
       } else {
         await api.createEvent(payload);
-        setMessage('Event created successfully');
+        setMessage(`Published "${payload.name}" (${payload.eventCode}) successfully.`);
       }
       setForm(emptyForm);
       setEditingId(null);
@@ -94,7 +99,6 @@ export function AdminPage() {
 
   const startEdit = (ev: EventItem) => {
     setEditingId(ev.id);
-    setConfirmDeleteId(null);
     setForm({
       eventCode: ev.eventCode,
       name: ev.name,
@@ -108,34 +112,54 @@ export function AdminPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleDelete = async (id: string) => {
-    setError(null);
-    setMessage(null);
-    try {
-      await api.deleteEvent(id);
-      setConfirmDeleteId(null);
-      setMessage('Event deleted');
-      await loadEvents();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Delete failed');
-    }
-  };
-
-  const handleAddSeats = async (id: string, explicitSeats?: number) => {
-    const seats = explicitSeats ?? Number(seatAdditions[id] || 0);
+  const requestAddSeats = (ev: EventItem, explicitSeats?: number) => {
+    const seats = explicitSeats ?? Number(seatAdditions[ev.id] || 0);
     if (!Number.isInteger(seats) || seats < 1) {
       setError('Enter a whole number of seats (>= 1)');
       return;
     }
     setError(null);
+    setPendingSeatAction({ event: ev, seats });
+  };
+
+  const confirmAddSeats = async () => {
+    if (!pendingSeatAction) return;
+    setSubmittingAction(true);
+    setError(null);
     setMessage(null);
     try {
-      await api.addSeats(id, seats);
-      setSeatAdditions((prev) => ({ ...prev, [id]: '' }));
-      setMessage(`Added ${seats} seats`);
+      const updated = await api.addSeats(pendingSeatAction.event.id, pendingSeatAction.seats);
+      setSeatAdditions((prev) => ({ ...prev, [pendingSeatAction.event.id]: '' }));
+      setMessage(
+        `Added ${pendingSeatAction.seats} seats to "${updated.name}" (Total now: ${updated.seatsAvailable}).`
+      );
+      setPendingSeatAction(null);
       await loadEvents();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add seats');
+    } finally {
+      setSubmittingAction(false);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDeleteEvent) return;
+    setSubmittingAction(true);
+    setError(null);
+    setMessage(null);
+    try {
+      await api.deleteEvent(pendingDeleteEvent.id);
+      setMessage(`Deleted "${pendingDeleteEvent.name}" (${pendingDeleteEvent.eventCode}).`);
+      if (editingId === pendingDeleteEvent.id) {
+        setEditingId(null);
+        setForm(emptyForm);
+      }
+      setPendingDeleteEvent(null);
+      await loadEvents();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Delete failed');
+    } finally {
+      setSubmittingAction(false);
     }
   };
 
@@ -154,26 +178,26 @@ export function AdminPage() {
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
             ORGANIZER CONSOLE · प्रबंधन कक्ष
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-zinc-950 sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-bold text-zinc-950 sm:text-3xl">
             Event &amp; Inventory Control
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
-            Create, update, delete events, and replenish seat allocations.
+            Create, update, delete events, and confirm seat inventory allocations.
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Events</p>
-            <p className="font-display text-xl font-extrabold text-zinc-950">{events.length}</p>
+            <p className="font-display text-xl font-bold text-zinc-950">{events.length}</p>
           </div>
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Seats</p>
-            <p className="font-display text-xl font-extrabold text-blue-600">{totalSeats}</p>
+            <p className="font-display text-xl font-bold text-blue-600">{totalSeats}</p>
           </div>
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Sold Out</p>
-            <p className="font-display text-xl font-extrabold text-rose-600">{soldOutCount}</p>
+            <p className="font-display text-xl font-bold text-rose-600">{soldOutCount}</p>
           </div>
         </div>
       </div>
@@ -195,8 +219,8 @@ export function AdminPage() {
       >
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
           <div>
-            <h2 className="text-lg font-extrabold text-zinc-950">
-              {editingId ? 'Edit Event · कार्यक्रम संपादित करें' : 'Add New Event · नया कार्यक्रम जोड़ें'}
+            <h2 className="font-display text-lg font-bold text-zinc-950">
+              {editingId ? `Edit Event · ${form.name || 'Updating'}` : 'Add New Event · नया कार्यक्रम जोड़ें'}
             </h2>
             <p className="text-xs text-zinc-500">
               {editingId
@@ -361,7 +385,9 @@ export function AdminPage() {
       </form>
 
       <div className="mt-8 mb-3 flex items-center justify-between">
-        <h2 className="text-base font-extrabold text-zinc-950">Managed Events ({events.length})</h2>
+        <h2 className="font-display text-base font-bold text-zinc-950">
+          Managed Events ({events.length})
+        </h2>
         <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-600">
           <input
             type="checkbox"
@@ -406,7 +432,7 @@ export function AdminPage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-1 font-bold text-zinc-950">{ev.name}</h3>
+                  <h3 className="mt-1 font-display font-bold text-zinc-950">{ev.name}</h3>
                   <p className="text-sm text-zinc-600">
                     {ev.venue} • {new Date(ev.dateTime).toLocaleString()} • ₹{ev.ticketPrice} •{' '}
                     <strong className="text-zinc-950">{ev.seatsAvailable} seats left</strong>
@@ -416,13 +442,13 @@ export function AdminPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 p-1">
                     <span className="pl-2 font-mono text-[10px] font-bold uppercase text-zinc-500">
-                      Seats:
+                      Add Seats:
                     </span>
                     {[10, 25].map((preset) => (
                       <button
                         key={preset}
                         type="button"
-                        onClick={() => void handleAddSeats(ev.id, preset)}
+                        onClick={() => requestAddSeats(ev, preset)}
                         className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-xs font-bold text-blue-700 hover:bg-blue-600 hover:text-white"
                       >
                         +{preset}
@@ -441,7 +467,7 @@ export function AdminPage() {
                     />
                     <button
                       type="button"
-                      onClick={() => void handleAddSeats(ev.id)}
+                      onClick={() => requestAddSeats(ev)}
                       className="rounded-lg bg-blue-600 px-3 py-1 text-xs font-bold text-white hover:bg-blue-700"
                     >
                       Add
@@ -458,38 +484,154 @@ export function AdminPage() {
                     Edit
                   </button>
 
-                  {confirmDeleteId === ev.id ? (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => void handleDelete(ev.id)}
-                        className="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white"
-                      >
-                        Confirm
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(null)}
-                        className="rounded-xl border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-600"
-                      >
-                        No
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(ev.id)}
-                      aria-label={`Delete ${ev.name}`}
-                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Delete
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setPendingDeleteEvent(ev)}
+                    aria-label={`Delete ${ev.name}`}
+                    className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
                 </div>
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Add Seats Confirmation Modal */}
+      {pendingSeatAction && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm Seat Allocation"
+        >
+          <div className="w-full max-w-md rounded-3xl border-2 border-zinc-950 bg-white p-6 shadow-[8px_8px_0px_0px_#2563EB]">
+            <div className="flex items-start justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Users className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-zinc-950">
+                    Confirm Seat Allocation
+                  </h3>
+                  <p className="font-mono text-xs text-zinc-500">
+                    {pendingSeatAction.event.eventCode}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Close seat modal"
+                onClick={() => setPendingSeatAction(null)}
+                className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-3 text-sm text-zinc-700">
+              Add seats to <strong className="text-zinc-950">{pendingSeatAction.event.name}</strong>?
+            </p>
+
+            <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-center">
+              <div>
+                <p className="font-mono text-[10px] uppercase text-zinc-500">Current</p>
+                <p className="font-display text-xl font-bold text-zinc-900">
+                  {pendingSeatAction.event.seatsAvailable}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase text-blue-600">Adding</p>
+                <p className="font-display text-xl font-bold text-blue-600">
+                  +{pendingSeatAction.seats}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase text-emerald-700">New Total</p>
+                <p className="font-display text-xl font-bold text-emerald-700">
+                  {pendingSeatAction.event.seatsAvailable + pendingSeatAction.seats}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingSeatAction(null)}
+                className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-950"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={submittingAction}
+                onClick={() => void confirmAddSeats()}
+                className="rounded-xl border border-zinc-950 bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-60"
+              >
+                {submittingAction ? 'Updating...' : 'Confirm Add Seats'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Event Confirmation Modal */}
+      {pendingDeleteEvent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm Event Deletion"
+        >
+          <div className="w-full max-w-md rounded-3xl border-2 border-zinc-950 bg-white p-6 shadow-[8px_8px_0px_0px_#E11D48]">
+            <div className="flex items-start justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                  <AlertTriangle className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-zinc-950">Delete Event?</h3>
+                  <p className="font-mono text-xs text-zinc-500">{pendingDeleteEvent.eventCode}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Close delete modal"
+                onClick={() => setPendingDeleteEvent(null)}
+                className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-3 text-sm text-zinc-700">
+              You are about to permanently delete{' '}
+              <strong className="text-zinc-950">{pendingDeleteEvent.name}</strong>. All associated
+              booking records for this event will also be removed.
+            </p>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingDeleteEvent(null)}
+                className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-950"
+              >
+                Keep Event
+              </button>
+              <button
+                type="button"
+                disabled={submittingAction}
+                onClick={() => void confirmDelete()}
+                className="rounded-xl bg-rose-600 px-5 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-60"
+              >
+                {submittingAction ? 'Deleting...' : 'Confirm Delete'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </main>

@@ -26,7 +26,7 @@ backend/src/
 
 ## Product Decisions & Ambiguities Resolved
 
-1. **Anti-Scalping Per-User Ticket Cap (`MAX_TICKETS_PER_USER_PER_EVENT=10`):** Active confirmed bookings are capped at 10 tickets per user per event—enforced atomically inside `PrismaBookingRepository`—and allowance is restored automatically upon cancellation.
+1. **Anti-Scalping Per-User Ticket Cap (`MAX_TICKETS_PER_USER_PER_EVENT=4`):** Active confirmed bookings are capped at 4 tickets per user per event—enforced atomically inside `PrismaBookingRepository`—and allowance is restored automatically upon cancellation.
 2. **Organizer vs. Attendee Role Separation:** In the UI, Admin accounts see an **Organizer View** on event cards (redirecting to the Admin Console rather than booking their own shows), while the core API contract remains intact.
 3. **API Rate Limiting:** Sliding-window rate limiter protects `/api/auth/*` and `/api/events/:id/book` from burst spam (`429 Too Many Requests`).
 4. **Case-Insensitive `eventCode` Uniqueness:** Event codes are trimmed and normalized to uppercase on create/update so `"rock-01"` cannot collide with `"ROCK-01"`.
@@ -55,8 +55,8 @@ npx prisma db push
 npm run seed
 ```
 Seeded demo accounts (also available via 1-click **Fill User / Fill Admin** buttons on `/auth`):
-- **User:** `user@incubyte.co` / `User@123`
-- **Admin:** `admin@incubyte.co` / `Admin@123`
+- **User:** `user1@test.com` / `User@123`
+- **Admin:** `admin1@test.com` / `Admin@123`
 
 ### 3. Run Backend & Frontend
 In two terminals from the repository root:
@@ -82,7 +82,7 @@ npm run lint
 npm run build
 ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full **45-test** & coverage summary.
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full **46-test** & coverage summary.
 
 ## API Endpoints
 
@@ -96,7 +96,7 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **45-test** & coverage summa
 | POST | `/api/events` | Admin | Create an event |
 | PUT | `/api/events/:id` | Admin | Update an event |
 | DELETE | `/api/events/:id` | Admin | Delete an event |
-| POST | `/api/events/:id/book` | Authenticated | Book tickets atomically (max 10 per user/event) |
+| POST | `/api/events/:id/book` | Authenticated | Book tickets atomically (max 4 per user/event) |
 | POST | `/api/events/:id/add-seats` | Admin | Add seats to an event |
 | GET | `/api/bookings/me` | Authenticated | List logged-in user's bookings |
 | POST | `/api/bookings/:id/cancel` | Authenticated (Owner) | Cancel a booking before event start |

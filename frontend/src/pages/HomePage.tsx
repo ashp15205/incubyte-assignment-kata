@@ -8,28 +8,24 @@ const platformHighlights = [
     icon: Ticket,
     tag: '01 · INSTANT PASSES',
     title: 'Digital M-Tickets in Seconds',
-    titleHi: 'त्वरित डिजिटल पास',
     desc: 'Confirm your seats and get your M-Ticket pass code immediately in My Bookings—ready for entry at the venue gate.',
   },
   {
     icon: ShieldCheck,
     tag: '02 · FAIR ACCESS',
-    title: 'Up to 10 Tickets Per Guest',
-    titleHi: 'निष्पक्ष टिकट सीमा',
+    title: 'Up to 4 Tickets Per Guest',
     desc: 'Fair per-account booking limits stop hoarding on high-demand concerts and match nights so real fans get seats.',
   },
   {
     icon: CalendarCheck,
     tag: '03 · PRICE LOCKED',
     title: 'Guaranteed Checkout Price',
-    titleHi: 'निश्चित मूल्य गारंटी',
     desc: 'The ticket price you see at checkout is locked on your pass—even if later release tiers change.',
   },
   {
     icon: Undo2,
     tag: '04 · FLEXIBLE PLANS',
     title: 'Hassle-Free Pre-Show Cancel',
-    titleHi: 'आसान रद्दीकरण',
     desc: 'Plans changed? Cancel any confirmed booking right up until showtime and release your seats back instantly.',
   },
 ];
@@ -60,7 +56,7 @@ export function HomePage() {
         </Link>
       </div>
 
-      {/* 2-Column Split Hero (Crisp White + Electric Cobalt + Animated Ticket Showcase) */}
+      {/* 2-Column Split Hero */}
       <section className="bg-dot-hero border-b border-zinc-200 px-6 py-12 sm:px-12 sm:py-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Copy & CTAs */}
@@ -70,7 +66,7 @@ export function HomePage() {
               <span>Kata · काता // Event Ticket Booking System</span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-tight text-zinc-950 sm:text-6xl">
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-zinc-950 sm:text-6xl">
               Book live shows,
               <br />
               <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
@@ -78,14 +74,13 @@ export function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-4 font-hindi text-lg font-semibold text-zinc-800 sm:text-xl">
-              काता — संगीत, नाटक, खेल और सम्मेलनों के लिए आपका भरोसेमंद टिकट मंच।
+            <p className="mt-4 text-lg font-semibold text-zinc-800 sm:text-xl">
+              Your curated gateway to concerts, theatre, sports, and conferences across India.
             </p>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Discover upcoming concerts, stadium clashes, stage theatre, and summits across Pune,
-              Mumbai, Ahmedabad, Bengaluru, and Jaipur. Real-time seat availability, instant
-              M-Tickets, and effortless pre-show cancellations.
+              Explore upcoming shows across Pune, Mumbai, Ahmedabad, Bengaluru, and Jaipur. Real-time
+              seat availability, instant M-Tickets, and effortless pre-show cancellations.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -106,33 +101,29 @@ export function HomePage() {
               )}
             </div>
 
-            {/* High-Contrast Stats Row */}
+            {/* Clean wafer.ai typography stats row */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Cities</p>
-                <p className="mt-1 font-display text-xl font-extrabold text-zinc-950">5+ Hubs</p>
+                <p className="mt-1 font-display text-xl font-bold text-zinc-950">5+ Hubs</p>
               </div>
               <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Guest Limit
                 </p>
-                <p className="mt-1 font-display text-xl font-extrabold text-blue-600">
-                  Max 10
-                </p>
+                <p className="mt-1 font-display text-xl font-bold text-blue-600">Max 4</p>
               </div>
               <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Entry Pass
                 </p>
-                <p className="mt-1 font-display text-xl font-extrabold text-zinc-950">
-                  M-Ticket
-                </p>
+                <p className="mt-1 font-display text-xl font-bold text-zinc-950">M-Ticket</p>
               </div>
               <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Genres
                 </p>
-                <p className="mt-1 font-display text-xl font-extrabold text-blue-600">4 Live</p>
+                <p className="mt-1 font-display text-xl font-bold text-blue-600">4 Live</p>
               </div>
             </div>
           </div>
@@ -161,9 +152,9 @@ export function HomePage() {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-600">
-              WHY BOOK WITH KATA · काता क्यों चुनें
+              WHY BOOK WITH KATA
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
               Seamless from seat selection to venue entry.
             </h2>
           </div>
@@ -185,9 +176,8 @@ export function HomePage() {
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-zinc-950">{item.title}</h3>
-                <p className="font-hindi text-xs font-semibold text-blue-600">{item.titleHi}</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">{item.desc}</p>
+                <h3 className="mt-4 font-display text-lg font-bold text-zinc-950">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{item.desc}</p>
               </div>
             );
           })}

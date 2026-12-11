@@ -37,10 +37,10 @@ export function AuthPage() {
     setMode('login');
     setError(null);
     if (role === 'admin') {
-      setEmail('admin@incubyte.co');
+      setEmail('admin1@test.com');
       setPassword('Admin@123');
     } else {
-      setEmail('user@incubyte.co');
+      setEmail('user1@test.com');
       setPassword('User@123');
     }
   };
@@ -55,7 +55,7 @@ export function AuthPage() {
               KATA · काता // ACCESS
             </p>
             <div className="mt-5 flex items-baseline gap-2.5">
-              <h1 className="font-display text-3xl font-extrabold tracking-tight">Kata</h1>
+              <h1 className="font-display text-3xl font-bold tracking-tight">Kata</h1>
               <span className="font-hindi text-lg font-semibold text-blue-100">काता</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-blue-50">
@@ -68,28 +68,28 @@ export function AuthPage() {
           <div className="mt-8 space-y-2.5 border-t border-white/20 pt-5 text-xs text-blue-50">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
-              <span>Up to 10 tickets per guest per show</span>
+              <span>Up to 4 tickets per guest per show</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
-              <span>Price-locked digital M-Ticket passes</span>
+              <span>Instant digital M-Ticket passes &amp; QR</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
-              <span className="font-hindi">सरल, पारदर्शी और विश्वसनीय बुकिंग</span>
+              <span>Easy pre-show cancellations</span>
             </div>
           </div>
         </div>
 
         {/* Right Form Panel */}
         <div className="p-8 md:col-span-7">
-          <h2 className="text-xl font-extrabold text-zinc-950">
-            {mode === 'login' ? 'Sign In · प्रवेश करें' : 'Create Account · नया खाता'}
+          <h2 className="font-display text-xl font-bold text-zinc-950">
+            {mode === 'login' ? 'Sign In' : 'Create an Attendee Account'}
           </h2>
           <p className="mt-0.5 text-sm text-zinc-500">
             {mode === 'login'
               ? 'Access upcoming events and manage your passes'
-              : 'Register to reserve seats in seconds'}
+              : 'Public sign-ups create Attendee accounts. Organizers use provisioned credentials below.'}
           </p>
 
           <div className="my-5 grid grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-100 p-1">
@@ -100,7 +100,9 @@ export function AuthPage() {
                 setError(null);
               }}
               className={`rounded-lg py-1.5 text-xs font-bold transition ${
-                mode === 'login' ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-600 hover:text-zinc-950'
+                mode === 'login'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Login
@@ -117,7 +119,7 @@ export function AuthPage() {
                   : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
-              Register
+              Register (Attendee)
             </button>
           </div>
 
@@ -191,7 +193,11 @@ export function AuthPage() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-950 bg-blue-600 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_0px_#09090B] transition hover:bg-blue-700 disabled:opacity-60"
             >
               <span>
-                {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+                {loading
+                  ? 'Please wait...'
+                  : mode === 'login'
+                    ? 'Sign In'
+                    : 'Create Attendee Account'}
               </span>
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -220,7 +226,7 @@ export function AuthPage() {
               </div>
             </div>
             <p className="mt-2 font-mono text-[11px] text-zinc-600">
-              user@incubyte.co / User@123 &nbsp;|&nbsp; admin@incubyte.co / Admin@123
+              user1@test.com / User@123 &nbsp;|&nbsp; admin1@test.com / Admin@123
             </p>
           </div>
         </div>

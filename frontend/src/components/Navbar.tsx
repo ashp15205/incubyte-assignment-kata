@@ -21,7 +21,7 @@ export function Navbar() {
             k
           </span>
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-lg font-extrabold tracking-tight text-zinc-950">
+            <span className="font-display text-lg font-bold tracking-tight text-zinc-950">
               Kata
             </span>
             <span className="font-hindi text-xs font-bold text-blue-600">काता</span>
@@ -39,10 +39,12 @@ export function Navbar() {
                 <Calendar className="h-3.5 w-3.5" />
                 <span>Events</span>
               </Link>
-              <Link to="/bookings" className={navLinkClass('/bookings')}>
-                <Ticket className="h-3.5 w-3.5" />
-                <span>My Bookings</span>
-              </Link>
+              {user.role !== 'admin' && (
+                <Link to="/bookings" className={navLinkClass('/bookings')}>
+                  <Ticket className="h-3.5 w-3.5" />
+                  <span>My Bookings</span>
+                </Link>
+              )}
               {user.role === 'admin' && (
                 <Link to="/admin" className={navLinkClass('/admin')}>
                   <ShieldCheck className="h-3.5 w-3.5" />

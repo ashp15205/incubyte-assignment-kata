@@ -54,6 +54,13 @@ describe('BookingModal', () => {
 
     expect(screen.getByText(/whole number of at least 1/i)).toBeInTheDocument();
     expect(onConfirm).not.toHaveBeenCalled();
+
+    await user.clear(input);
+    await user.type(input, '5');
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+
+    expect(screen.getByText(/maximum 4 tickets allowed/i)).toBeInTheDocument();
+    expect(onConfirm).not.toHaveBeenCalled();
   });
 
   it('supports + and - stepper buttons bounded by available seats', async () => {
