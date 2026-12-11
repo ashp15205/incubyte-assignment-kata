@@ -106,17 +106,32 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summa
 ### 1. Homepage (`/`)
 ![Kata Homepage](./screenshots/01-homepage.png)
 
-### 2. Events Dashboard (`/events`)
+### 2. Login & Registration (`/auth`)
+![Login and Registration](./screenshots/06-login-register.png)
+
+### 3. Events Dashboard (`/events`)
 ![Events Dashboard](./screenshots/02-events-dashboard.png)
 
-### 3. Booking Modal
+### 4. Filtered Category & City Search (`/events`)
+![Filtered Category and City Search](./screenshots/07-events-filtered-search.png)
+
+### 5. Booking Modal
 ![Booking Modal](./screenshots/03-booking-modal.png)
 
-### 4. My Bookings & M-Ticket QR Pass Modal (`/bookings`)
+### 6. My Bookings & M-Ticket QR Pass Modal (`/bookings`)
 ![My Bookings & M-Ticket QR Pass Modal](./screenshots/04-my-bookings-qr.png)
 
-### 5. Admin Console (`/admin`)
+### 7. Cancel Booking Confirmation Modal (`/bookings`)
+![Cancel Booking Confirmation Modal](./screenshots/08-cancel-booking-modal.png)
+
+### 8. Admin Console (`/admin`)
 ![Admin Console](./screenshots/05-admin-console.png)
+
+### 9. Admin Seat Allocation Confirmation (`/admin`)
+![Admin Seat Allocation Confirmation](./screenshots/09-admin-add-seats-modal.png)
+
+### 10. Admin Delete Event Confirmation (`/admin`)
+![Admin Delete Event Confirmation](./screenshots/10-admin-delete-modal.png)
 
 ## My AI Usage
 
@@ -130,4 +145,4 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summa
 - Added the GitHub Actions CI pipeline and documentation.
 
 ### Reflection
-Using AI inside a strict TDD loop accelerated scaffolding and UI craft while letting automated tests catch real edge cases early—such as empty search query coercion, malformed JSON returning 500s, and cumulative ticket-cap enforcement across multiple bookings. Full, unedited session logs are preserved in [`prompts/`](./prompts/).
+Using AI inside a strict TDD loop accelerated scaffolding and UI craft while letting automated tests catch real edge cases early—such as empty search query coercion, malformed JSON returning 500s, and cumulative ticket-cap enforcement across multiple bookings. Curated prompt highlights are preserved in [`prompts/curated-prompts.md`](./prompts/curated-prompts.md).
