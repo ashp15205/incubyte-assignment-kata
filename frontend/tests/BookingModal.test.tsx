@@ -1,0 +1,36 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { BookingModal } from '../src/components/BookingModal';
+import { EventItem } from '../src/types';
+
+const sampleEvent: EventItem = {
+  id: 'ev-2',
+  eventCode: 'CONC-99',
+  name: 'Indie Night',
+  description: '',
+  venue: 'Pune Lawns',
+  category: 'concert',
+  dateTime: new Date(Date.now() + 86_400_000 * 3).toISOString(),
+  ticketPrice: 500,
+  seatsAvailable: 10,
+};
+
+describe('BookingModal', () => {
+  it('updates total price and submits selected ticket count', async () => {
+    const onConfirm = vi.fn().mockResolvedValue(undefined);
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+
+    render(<BookingModal event={sampleEvent} onClose={onClose} onConfirm={onConfirm} />);
+
+    const input = screen.getByLabelText(/number of tickets/i);
+    await user.clear(input);
+    await user.type(input, '3');
+
+    expect(screen.getByText('₹1,500')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+    expect(onConfirm).toHaveBeenCalledWith('ev-2', 3);
+  });
+});
