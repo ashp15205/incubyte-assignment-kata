@@ -12,7 +12,7 @@ const parseEndDate = (val: unknown) => {
 };
 
 export const createEventSchema = z.object({
-  eventCode: z.string().trim().min(2, 'Event code is required'),
+  eventCode: z.string().trim().min(2, 'Event code is required').toUpperCase(),
   name: z.string().trim().min(2, 'Event name is required'),
   description: z.string().trim().optional().default(''),
   venue: z.string().trim().min(2, 'Venue is required'),

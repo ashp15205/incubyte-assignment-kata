@@ -19,10 +19,20 @@ export class EventController {
     }
   };
 
-  listUpcoming = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  listUpcoming = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const events = await this.eventService.listUpcomingEvents();
+      const includePast = req.user?.role === 'admin' && req.query.includePast === 'true';
+      const events = await this.eventService.listUpcomingEvents(includePast);
       res.status(200).json(events);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const event = await this.eventService.getEventById(String(req.params.id));
+      res.status(200).json(event);
     } catch (err) {
       next(err);
     }

@@ -18,8 +18,19 @@ export class EventService {
     return this.eventRepository.create(dto);
   }
 
-  async listUpcomingEvents(): Promise<EventRecord[]> {
+  async listUpcomingEvents(includePast = false): Promise<EventRecord[]> {
+    if (includePast) {
+      return this.eventRepository.findAll();
+    }
     return this.eventRepository.findUpcoming(new Date());
+  }
+
+  async getEventById(id: string): Promise<EventRecord> {
+    const event = await this.eventRepository.findById(id);
+    if (!event) {
+      throw new NotFoundError('Event not found');
+    }
+    return event;
   }
 
   async searchEvents(filters: EventSearchFilters): Promise<EventRecord[]> {

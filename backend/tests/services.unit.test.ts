@@ -26,6 +26,10 @@ class InMemoryEventRepository implements IEventRepository {
     return this.events.find((e) => e.eventCode === eventCode) ?? null;
   }
 
+  async findAll(): Promise<EventRecord[]> {
+    return this.events;
+  }
+
   async findUpcoming(now = new Date()): Promise<EventRecord[]> {
     return this.events.filter((e) => e.dateTime > now);
   }

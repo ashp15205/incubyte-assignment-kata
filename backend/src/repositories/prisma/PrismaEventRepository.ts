@@ -17,6 +17,12 @@ export class PrismaEventRepository implements IEventRepository {
     return prisma.event.findUnique({ where: { eventCode } });
   }
 
+  async findAll(): Promise<EventRecord[]> {
+    return prisma.event.findMany({
+      orderBy: { dateTime: 'asc' },
+    });
+  }
+
   async findUpcoming(now = new Date()): Promise<EventRecord[]> {
     return prisma.event.findMany({
       where: { dateTime: { gt: now } },
@@ -38,9 +44,11 @@ export class PrismaEventRepository implements IEventRepository {
     }
     if (filters.startDate || filters.endDate) {
       where.dateTime = {
-        ...(filters.startDate ? { gte: filters.startDate } : {}),
+        ...(filters.startDate ? { gte: filters.startDate } : !filters.includePast ? { gt: new Date() } : {}),
         ...(filters.endDate ? { lte: filters.endDate } : {}),
       };
+    } else if (!filters.includePast) {
+      where.dateTime = { gt: new Date() };
     }
     if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
       where.ticketPrice = {

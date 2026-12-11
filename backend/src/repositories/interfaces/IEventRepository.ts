@@ -42,11 +42,13 @@ export interface EventSearchFilters {
   endDate?: Date;
   minPrice?: number;
   maxPrice?: number;
+  includePast?: boolean;
 }
 
 export interface IEventRepository {
   findById(id: string): Promise<EventRecord | null>;
   findByCode(eventCode: string): Promise<EventRecord | null>;
+  findAll(): Promise<EventRecord[]>;
   findUpcoming(now?: Date): Promise<EventRecord[]>;
   search(filters: EventSearchFilters): Promise<EventRecord[]>;
   create(data: CreateEventInput): Promise<EventRecord>;
