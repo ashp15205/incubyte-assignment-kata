@@ -143,17 +143,17 @@ export function AdminPage() {
   const soldOutCount = events.filter((ev) => ev.seatsAvailable === 0).length;
 
   const inputClass =
-    'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 placeholder-zinc-400 focus:border-blue-600 focus:outline-none';
+    'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-black placeholder-zinc-400 focus:border-black focus:outline-none';
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="bg-dot-matrix-blue mb-6 flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 p-6 sm:flex-row sm:items-end">
+    <main className="mx-auto min-h-[calc(100vh-110px)] max-w-[1240px] border-x border-zinc-200 bg-white px-4 py-8 sm:px-8">
+      <div className="bg-dot-sage mb-6 flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 p-6 sm:flex-row sm:items-end sm:p-8">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-blue-700">
-            ADMIN CONSOLE · प्रबंधन कक्ष
+          <p className="font-mono text-xs uppercase tracking-wider text-sage-deep">
+            ORGANIZER CONSOLE · प्रबंधन कक्ष
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-zinc-950 sm:text-3xl">
-            Event & Inventory Control
+          <h1 className="mt-1 font-display text-2xl font-bold text-black sm:text-3xl">
+            Event &amp; Inventory Control
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Create, update, delete events, and replenish seat allocations.
@@ -163,11 +163,11 @@ export function AdminPage() {
         <div className="grid grid-cols-3 gap-2.5">
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Events</p>
-            <p className="font-display text-xl font-bold text-zinc-950">{events.length}</p>
+            <p className="font-display text-xl font-bold text-black">{events.length}</p>
           </div>
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Seats</p>
-            <p className="font-display text-xl font-bold text-blue-600">{totalSeats}</p>
+            <p className="font-display text-xl font-bold text-sage-deep">{totalSeats}</p>
           </div>
           <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2">
             <p className="font-mono text-[10px] uppercase text-zinc-500">Sold Out</p>
@@ -187,12 +187,9 @@ export function AdminPage() {
         </div>
       )}
 
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(9,9,11,0.05)]"
-      >
+      <form onSubmit={handleSubmit} className="rounded-2xl border border-zinc-200 bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-zinc-950">
+          <h2 className="font-display text-lg font-bold text-black">
             {editingId ? 'Edit Event · कार्यक्रम संपादित करें' : 'Add New Event · नया कार्यक्रम जोड़ें'}
           </h2>
           <span className="font-mono text-xs text-zinc-400">
@@ -272,7 +269,7 @@ export function AdminPage() {
         <div className="mt-4 flex gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-950 bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-[2px_2px_0px_0px_#09090B] hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
           >
             <Plus className="h-4 w-4" />
             {editingId ? 'Save Changes' : 'Create Event'}
@@ -284,7 +281,7 @@ export function AdminPage() {
                 setEditingId(null);
                 setForm(emptyForm);
               }}
-              className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-950"
+              className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-black"
             >
               Cancel Edit
             </button>
@@ -293,13 +290,15 @@ export function AdminPage() {
       </form>
 
       <div className="mt-8 mb-3 flex items-center justify-between">
-        <h2 className="text-base font-bold text-zinc-900">Managed Events ({events.length})</h2>
+        <h2 className="font-display text-base font-bold text-black">
+          Managed Events ({events.length})
+        </h2>
         <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-600">
           <input
             type="checkbox"
             checked={includePast}
             onChange={(e) => setIncludePast(e.target.checked)}
-            className="rounded border-zinc-300 text-blue-600 focus:ring-blue-600"
+            className="rounded border-zinc-300 text-black focus:ring-black"
           />
           Include past events
         </label>
@@ -322,11 +321,11 @@ export function AdminPage() {
             return (
               <div
                 key={ev.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-950 lg:flex-row lg:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-black lg:flex-row lg:items-center"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-semibold text-blue-700">
+                    <span className="rounded border border-zinc-200 bg-sage-soft px-2 py-0.5 font-mono text-xs font-semibold text-black">
                       {ev.eventCode}
                     </span>
                     <span className="text-xs font-medium capitalize text-zinc-500">
@@ -338,10 +337,10 @@ export function AdminPage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-1 font-bold text-zinc-950">{ev.name}</h3>
+                  <h3 className="mt-1 font-display font-bold text-black">{ev.name}</h3>
                   <p className="text-sm text-zinc-600">
                     {ev.venue} • {new Date(ev.dateTime).toLocaleString()} • ₹{ev.ticketPrice} •{' '}
-                    <strong className="text-zinc-950">{ev.seatsAvailable} seats left</strong>
+                    <strong className="text-black">{ev.seatsAvailable} seats left</strong>
                   </p>
                 </div>
 
@@ -352,7 +351,7 @@ export function AdminPage() {
                         key={preset}
                         type="button"
                         onClick={() => void handleAddSeats(ev.id, preset)}
-                        className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1.5 font-mono text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                        className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                       >
                         +{preset}
                       </button>
@@ -365,12 +364,12 @@ export function AdminPage() {
                       onChange={(e) =>
                         setSeatAdditions((prev) => ({ ...prev, [ev.id]: e.target.value }))
                       }
-                      className="w-20 rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs text-zinc-950"
+                      className="w-20 rounded-full border border-zinc-300 bg-white px-2.5 py-1 text-xs text-black"
                     />
                     <button
                       type="button"
                       onClick={() => void handleAddSeats(ev.id)}
-                      className="rounded-lg border border-emerald-300 bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                      className="rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
                     >
                       Add
                     </button>
@@ -380,7 +379,7 @@ export function AdminPage() {
                     type="button"
                     onClick={() => startEdit(ev)}
                     aria-label={`Edit ${ev.name}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950"
+                    className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-black"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
@@ -391,14 +390,14 @@ export function AdminPage() {
                       <button
                         type="button"
                         onClick={() => void handleDelete(ev.id)}
-                        className="rounded-lg border border-rose-700 bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white"
+                        className="rounded-full bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         Confirm
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs text-zinc-600"
+                        className="rounded-full border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-600"
                       >
                         No
                       </button>
@@ -408,7 +407,7 @@ export function AdminPage() {
                       type="button"
                       onClick={() => setConfirmDeleteId(ev.id)}
                       aria-label={`Delete ${ev.name}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                      className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete

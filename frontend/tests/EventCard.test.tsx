@@ -45,4 +45,10 @@ describe('EventCard', () => {
     const btn = screen.getByRole('button', { name: 'Started' });
     expect(btn).toBeDisabled();
   });
+
+  it('shows Organizer View badge instead of Book button for admin organizers', () => {
+    render(<EventCard event={baseEvent} onBook={vi.fn()} isOrganizer />);
+    expect(screen.getByText('Organizer View')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Book' })).not.toBeInTheDocument();
+  });
 });

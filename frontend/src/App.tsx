@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
 import { EventsDashboard } from './pages/EventsDashboard';
+import { HomePage } from './pages/HomePage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
@@ -16,7 +17,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 function AdminRoute({ children }: { children: ReactNode }) {
   const { user, token } = useAuth();
   if (!token) return <Navigate to="/auth" replace />;
-  if (user?.role !== 'admin') return <Navigate to="/" replace />;
+  if (user?.role !== 'admin') return <Navigate to="/events" replace />;
   return <>{children}</>;
 }
 
@@ -24,13 +25,14 @@ export function AppRoutes() {
   const { token } = useAuth();
 
   return (
-    <div className="bg-dot-matrix flex min-h-screen flex-col text-zinc-950">
+    <div className="bg-dot-subtle flex min-h-screen flex-col text-black">
       <Navbar />
       <div className="flex-1">
         <Routes>
-          <Route path="/auth" element={token ? <Navigate to="/" replace /> : <AuthPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/auth" element={token ? <Navigate to="/events" replace /> : <AuthPage />} />
           <Route
-            path="/"
+            path="/events"
             element={
               <ProtectedRoute>
                 <EventsDashboard />
@@ -56,13 +58,18 @@ export function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
-      {token && (
-        <footer className="border-t border-zinc-200 bg-white/90 py-4 text-center text-xs text-zinc-500">
-          <span className="font-display font-bold text-zinc-900">KataPass</span> ·{' '}
-          <span className="font-hindi text-blue-600">कातापास</span> — Built as a Software
-          Craftsmanship Kata (TDD · SOLID · Atomic Transactions)
-        </footer>
-      )}
+      <footer className="border-t border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 border-x border-zinc-200 px-6 py-4 text-xs text-zinc-500">
+          <div>
+            <span className="font-display font-bold text-black">Kata</span> ·{' '}
+            <span className="font-hindi font-medium text-sage-deep">काता</span> — Live Event
+            Ticketing
+          </div>
+          <span className="font-mono text-[11px]">
+            TDD (Red-Green-Refactor) · SOLID · Atomic Transactions
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

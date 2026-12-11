@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 @layer utilities {
-  .bg-dot-matrix {
+  .bg-dot-subtle {
     background-color: #ffffff;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-    background-size: 18px 18px;
+    background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
-  .bg-dot-matrix-blue {
-    background-color: #f8fafc;
-    background-image: radial-gradient(rgba(37, 99, 235, 0.24) 1.25px, transparent 1.25px);
-    background-size: 14px 14px;
+  .bg-dot-sage {
+    background-color: #f4f7f6;
+    background-image: radial-gradient(rgba(10, 10, 10, 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
   }
 
-  .bg-dot-matrix-cobalt {
-    background-color: #2563eb;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.25px, transparent 1.25px);
-    background-size: 14px 14px;
+  .bg-dot-charcoal {
+    background-color: #0a0a0a;
+    background-image: radial-gradient(rgba(149, 171, 167, 0.25) 1px, transparent 1px);
+    background-size: 16px 16px;
   }
 }

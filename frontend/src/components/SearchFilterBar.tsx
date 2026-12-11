@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { MapPin, RotateCcw, Search } from 'lucide-react';
 import { EventSearchParams } from '../types';
 
 interface SearchFilterBarProps {
@@ -15,6 +15,8 @@ const quickCategories = [
   { value: 'theatre', label: 'Theatre', labelHi: 'नाटक' },
 ];
 
+const quickCities = ['', 'Pune', 'Mumbai', 'Ahmedabad', 'Bengaluru', 'Jaipur'];
+
 export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
   const [filters, setFilters] = useState<EventSearchParams>({
     name: '',
@@ -26,27 +28,19 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
     maxPrice: '',
   });
 
+  const triggerFilter = (next: EventSearchParams) => {
+    setFilters(next);
+    const hasAny = Object.values(next).some((v) => v !== undefined && v !== '');
+    if (hasAny) {
+      onSearch(next);
+    } else {
+      onReset();
+    }
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     onSearch(filters);
-  };
-
-  const handleCategoryPill = (categoryValue: string) => {
-    const next = { ...filters, category: categoryValue };
-    setFilters(next);
-    if (
-      !next.name &&
-      !next.venue &&
-      !next.category &&
-      !next.startDate &&
-      !next.endDate &&
-      !next.minPrice &&
-      !next.maxPrice
-    ) {
-      onReset();
-    } else {
-      onSearch(next);
-    }
   };
 
   const handleClear = () => {
@@ -63,14 +57,15 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 placeholder-zinc-400 transition focus:border-blue-600 focus:outline-none';
+    'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-black placeholder-zinc-400 transition focus:border-black focus:outline-none';
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-[3px_3px_0px_0px_rgba(9,9,11,0.05)]"
+      className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+      {/* Category & City Quick Chips (District / BookMyShow style) */}
+      <div className="mb-4 flex flex-col gap-2.5 border-b border-zinc-100 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {quickCategories.map((cat) => {
             const active = filters.category === cat.value;
@@ -78,24 +73,43 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
               <button
                 key={cat.value || 'all'}
                 type="button"
-                onClick={() => handleCategoryPill(cat.value)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                onClick={() => triggerFilter({ ...filters, category: cat.value })}
+                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? 'border-zinc-950 bg-blue-600 text-white shadow-[1.5px_1.5px_0px_0px_#09090B]'
+                    ? 'border-charcoal bg-charcoal text-white'
                     : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className="font-hindi text-[10px] opacity-80">· {cat.labelHi}</span>
+                <span className="font-hindi text-[10px] opacity-75">· {cat.labelHi}</span>
               </button>
             );
           })}
         </div>
 
-        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400">
-          <SlidersHorizontal className="h-3 w-3" />
-          GET /api/events/search
-        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 pr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+            <MapPin className="h-3 w-3" />
+            City:
+          </span>
+          {quickCities.map((city) => {
+            const active = (filters.venue ?? '') === city;
+            return (
+              <button
+                key={city || 'all-cities'}
+                type="button"
+                onClick={() => triggerFilter({ ...filters, venue: city })}
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                  active
+                    ? 'border-sage-deep bg-sage-soft text-black'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400'
+                }`}
+              >
+                {city || 'All Cities'}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -153,7 +167,7 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
             aria-label="Start date"
             value={filters.startDate}
             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-black focus:outline-none"
           />
           <span>TO:</span>
           <input
@@ -161,7 +175,7 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
             aria-label="End date"
             value={filters.endDate}
             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-blue-600 focus:outline-none"
+            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-black focus:outline-none"
           />
         </div>
 
@@ -169,14 +183,14 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-950"
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-black"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-950 bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-[2px_2px_0px_0px_#09090B] transition hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
           >
             <Search className="h-3.5 w-3.5" />
             Search
