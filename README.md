@@ -2,7 +2,7 @@
 
 # Kata · काता
 
-### Event Ticket Booking System — Atomic Inventory, Anti-Scalping Guardrails & Scannable M-Tickets
+### Event Ticket Booking System - Atomic Inventory, Anti-Scalping Guardrails & Scannable M-Tickets
 
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-48%20Passing-16A34A?style=flat-square)](./TEST_REPORT.md)
