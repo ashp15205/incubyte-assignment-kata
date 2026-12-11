@@ -145,4 +145,4 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summa
 - Added the GitHub Actions CI pipeline and documentation.
 
 ### Reflection
-Using AI inside a strict TDD loop accelerated scaffolding and UI craft while letting automated tests catch real edge cases early—such as empty search query coercion, malformed JSON returning 500s, and cumulative ticket-cap enforcement across multiple bookings. Curated prompt highlights are preserved in [`prompts/curated-prompts.md`](./prompts/curated-prompts.md).
+Using AI inside a strict TDD loop accelerated scaffolding and UI craft while letting automated tests catch real edge cases early—such as empty search query coercion, malformed JSON returning 500s, and cumulative ticket-cap enforcement across multiple bookings. Curated session prompts are preserved in [`prompts/antigravity_session.jsonl`](./prompts/antigravity_session.jsonl).
