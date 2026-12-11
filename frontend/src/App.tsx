@@ -65,9 +65,21 @@ export function AppRoutes() {
             <span className="font-hindi font-semibold text-blue-600">काता</span> — Event Ticket
             Booking System
           </div>
-          <span className="font-mono text-[11px]">
-            Concerts · Conferences · Sports · Theatre
-          </span>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+            <span>Concerts · Conferences · Sports · Theatre</span>
+            <span className="text-zinc-300">|</span>
+            <span>
+              Made by{' '}
+              <a
+                href="https://ashish-patil-portfolio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 underline decoration-blue-300 underline-offset-2 transition hover:text-blue-700"
+              >
+                Ashish
+              </a>
+            </span>
+          </div>
         </div>
       </footer>
     </div>

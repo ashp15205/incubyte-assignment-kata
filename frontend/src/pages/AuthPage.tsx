@@ -48,7 +48,7 @@ export function AuthPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-110px)] max-w-[1240px] items-center justify-center border-x border-zinc-200 bg-dot-grid px-4 py-10">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB] md:grid-cols-12">
-        {/* Left Incubyte Deep Teal + Lime Panel */}
+        {/* Left Electric Cobalt Panel */}
         <div className="flex flex-col justify-between bg-blue-600 p-8 text-white md:col-span-5">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-200">

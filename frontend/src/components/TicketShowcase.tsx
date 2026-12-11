@@ -66,7 +66,7 @@ export function TicketShowcase() {
 
   return (
     <div className="relative mx-auto w-full max-w-md select-none">
-      {/* Subtle Incubyte Mint + Lime Glow Backdrop */}
+      {/* Subtle Electric Cobalt Glow Backdrop */}
       <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/15 via-sky-400/10 to-indigo-500/15 blur-2xl" />
 
       {/* Back Stacked Ghost Card */}
@@ -74,7 +74,7 @@ export function TicketShowcase() {
 
       {/* Main Floating Animated M-Ticket */}
       <div className="animate-float-slow relative overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB]">
-        {/* Shimmer Sweep Across Incubyte Teal Header */}
+        {/* Shimmer Sweep Across Electric Cobalt Header */}
         <div className="relative overflow-hidden border-b border-zinc-200 bg-blue-600 px-5 py-4 text-white">
           <div className="animate-shimmer-slide pointer-events-none absolute inset-y-0 w-1/3 skew-x-12 bg-gradient-to-r from-transparent via-blue-500/25 to-transparent" />
           <div className="relative flex items-center justify-between">

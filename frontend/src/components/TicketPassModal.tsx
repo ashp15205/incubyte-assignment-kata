@@ -39,7 +39,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
       aria-label={`M-Ticket Pass ${passCode}`}
     >
       <div className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB]">
-        {/* Header (Incubyte Deep Teal + Lime) */}
+        {/* Electric Cobalt Header */}
         <div className="flex items-start justify-between border-b border-zinc-200 bg-blue-600 px-6 py-5 text-white">
           <div>
             <div className="flex items-center gap-2">

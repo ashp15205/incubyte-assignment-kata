@@ -1,6 +1,6 @@
 # Kata · काता — Live Event Ticketing
 
-> **Kata · काता (अभ्यास)** — A full-stack Event Ticket Booking System built following **Red-Green-Refactor TDD**, **SOLID architecture**, atomic database transactions, and an editorial developer-craft UI fusing [wafer.ai](https://www.wafer.ai/) architectural rails & typography with [context.dev](https://www.context.dev/) dot-matrix precision and District/BookMyShow product guardrails.
+> **Kata · काता (अभ्यास)** — A full-stack Event Ticket Booking System built following **Red-Green-Refactor TDD**, **SOLID architecture**, atomic database transactions, and an editorial developer-craft UI built around crisp architectural rails, dot-matrix precision, and anti-scalping ticketing guardrails.
 
 ## Tech Stack
 
@@ -125,8 +125,8 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summa
 
 ### How I Used AI
 - Brainstormed the layered SOLID repository/service architecture, Prisma schema (`User`, `Event`, `Booking`), and edge-case/anti-scalping resolutions.
-- Followed a strict **Red-Green-Refactor** workflow: wrote failing Supertest integration tests for Auth, Events, Bookings, concurrency races, and the 10-ticket per-user cap first, verified failures, then implemented minimal code to turn each suite green.
-- Crafted the `Kata · काता` frontend combining `wafer.ai` architectural rails/typography (`DM Sans`, `Space Grotesk`, `Space Mono`, `Noto Sans Devanagari`) with `context.dev` dot-matrix textures and District/BookMyShow features (city chips, M-Ticket pass stubs, organizer view), plus React Testing Library tests.
+- Followed a strict **Red-Green-Refactor** workflow: wrote failing Supertest integration tests for Auth, Events, Bookings, concurrency races, and the 4-ticket per-user cap first, verified failures, then implemented minimal code to turn each suite green.
+- Designed and built the `Kata · काता` frontend using an architectural-rails and dot-matrix design system (`DM Sans`, `Space Grotesk`, `Space Mono`, `Noto Sans Devanagari`) alongside real-world ticketing ideation (city filter chips, scannable QR M-Ticket pass stubs, organizer vs. attendee role separation), plus React Testing Library tests.
 - Added the GitHub Actions CI pipeline and documentation.
 
 ### Reflection
