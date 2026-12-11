@@ -9,26 +9,24 @@ export function Navbar() {
   const navLinkClass = (path: string) =>
     `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
       location.pathname === path
-        ? 'bg-charcoal text-white'
-        : 'text-zinc-600 hover:bg-zinc-100 hover:text-black'
+        ? 'bg-forest text-cream-soft'
+        : 'text-zinc-600 hover:bg-cream-sand hover:text-ink'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between border-x border-zinc-200 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-[#E5DEC9] bg-cream/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between border-x border-[#E5DEC9] px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal font-display text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-cream-soft">
             k
           </span>
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-lg font-bold tracking-tight text-black">
-              Kata
-            </span>
-            <span className="font-hindi text-xs font-semibold text-sage-deep">काता</span>
+            <span className="font-display text-lg font-bold tracking-tight text-ink">Kata</span>
+            <span className="font-hindi text-xs font-semibold text-saffron">काता</span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50/80 p-1">
+        <nav className="flex items-center gap-1 rounded-full border border-[#E5DEC9] bg-white/90 p-1">
           <Link to="/" className={navLinkClass('/')}>
             <Home className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Home</span>
@@ -56,9 +54,9 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {user ? (
             <>
-              <div className="hidden border-r border-zinc-200 pr-3 text-right sm:block">
-                <p className="text-xs font-semibold text-black">{user.name}</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sage-deep">
+              <div className="hidden border-r border-[#E5DEC9] pr-3 text-right sm:block">
+                <p className="text-xs font-semibold text-ink">{user.name}</p>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-forest">
                   {user.role}
                 </p>
               </div>
@@ -66,7 +64,7 @@ export function Navbar() {
                 type="button"
                 onClick={logout}
                 aria-label="Logout"
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-800 transition hover:border-black hover:bg-black hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D0C1] bg-white px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-forest hover:bg-forest hover:text-cream-soft"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Logout</span>
@@ -75,7 +73,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/auth"
-              className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-medium text-cream-soft transition hover:bg-forest-dark"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Sign In</span>

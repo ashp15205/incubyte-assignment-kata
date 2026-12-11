@@ -5,8 +5,8 @@
 | Suite | Test Files | Total Tests | Passed | Failed |
 | --- | --- | --- | --- | --- |
 | Backend (`vitest run --coverage`) | 4 (`auth.test.ts`, `events.test.ts`, `bookings.test.ts`, `services.unit.test.ts`) | 33 | 33 | 0 |
-| Frontend (`vitest run --coverage`) | 5 (`HomePage.test.tsx`, `EventCard.test.tsx`, `BookingModal.test.tsx`, `SearchFilterBar.test.tsx`, `MyBookingsPage.test.tsx`) | 11 | 11 | 0 |
-| **Total** | **9** | **44** | **44** | **0** |
+| Frontend (`vitest run --coverage`) | 6 (`HomePage.test.tsx`, `EventCard.test.tsx`, `BookingModal.test.tsx`, `SearchFilterBar.test.tsx`, `MyBookingsPage.test.tsx`, `AdminPage.test.tsx`) | 12 | 12 | 0 |
+| **Total** | **10** | **45** | **45** | **0** |
 
 ## Covered Scenarios
 
@@ -46,3 +46,4 @@
 - `BookingModal`: computes live total price, submits valid ticket counts, validates invalid/excess counts inline, and supports `+`/`-` stepper buttons
 - `SearchFilterBar`: submits filter criteria and resets cleanly
 - `MyBookingsPage`: displays M-Ticket stubs, filters by `confirmed`/`cancelled` tabs, and renders `Cancel Booking` only for confirmed upcoming events
+- `AdminPage`: renders explicit accessible `<label>` markers for every event creation/editing field

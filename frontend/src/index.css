@@ -4,20 +4,20 @@
 
 @layer utilities {
   .bg-dot-subtle {
-    background-color: #ffffff;
-    background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+    background-color: #faf7f0;
+    background-image: radial-gradient(#d8d0c1 1px, transparent 1px);
     background-size: 20px 20px;
   }
 
-  .bg-dot-sage {
-    background-color: #f4f7f6;
-    background-image: radial-gradient(rgba(10, 10, 10, 0.14) 1px, transparent 1px);
+  .bg-dot-warm {
+    background-color: #fffff4;
+    background-image: radial-gradient(rgba(217, 107, 39, 0.18) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 
-  .bg-dot-charcoal {
-    background-color: #0a0a0a;
-    background-image: radial-gradient(rgba(149, 171, 167, 0.25) 1px, transparent 1px);
+  .bg-dot-forest {
+    background-color: #034f46;
+    background-image: radial-gradient(rgba(255, 255, 235, 0.22) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 }

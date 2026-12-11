@@ -10,12 +10,26 @@ export default {
         hindi: ['"Noto Sans Devanagari"', '"Space Grotesk"', 'sans-serif'],
       },
       colors: {
-        sage: {
-          DEFAULT: '#95ABA7',
-          soft: '#EEF3F2',
-          deep: '#6B8580',
+        cream: {
+          DEFAULT: '#FAF7F0',
+          soft: '#FFFFF4',
+          sand: '#F2ECE1',
         },
-        charcoal: '#0A0A0A',
+        forest: {
+          DEFAULT: '#034F46',
+          dark: '#023B34',
+          soft: '#E7F1EF',
+        },
+        saffron: {
+          DEFAULT: '#D96B27',
+          soft: '#FDF1E8',
+          glow: '#F4A261',
+        },
+        lavender: {
+          DEFAULT: '#8D7CE4',
+          soft: '#F2EFFD',
+        },
+        ink: '#1A1A1A',
       },
     },
   },
