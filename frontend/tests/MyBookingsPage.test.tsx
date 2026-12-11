@@ -122,10 +122,11 @@ describe('MyBookingsPage', () => {
       expect(screen.getByText('Upcoming Concert')).toBeInTheDocument();
     });
 
-    // Click View Pass to open M-Ticket Pass Modal with QR & pass code
+    // Click View Pass to open M-Ticket Pass Modal with real QR SVG & pass code
     await user.click(screen.getAllByRole('button', { name: /view pass/i })[0]);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByLabelText(/qr verification matrix/i)).toBeInTheDocument();
+    const qrWrapper = screen.getByLabelText(/qr verification matrix/i);
+    expect(qrWrapper.querySelector('svg')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /done/i }));
 
     await user.click(screen.getByRole('button', { name: 'cancelled' }));

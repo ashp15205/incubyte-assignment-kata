@@ -8,7 +8,7 @@ const platformHighlights = [
     icon: Ticket,
     tag: '01 · INSTANT PASSES',
     title: 'Digital M-Tickets in Seconds',
-    desc: 'Confirm your seats and get your M-Ticket pass code immediately in My Bookings—ready for entry at the venue gate.',
+    desc: 'Confirm your seats and get a scannable QR M-Ticket immediately in My Bookings—ready for entry at the venue gate.',
   },
   {
     icon: ShieldCheck,
@@ -42,14 +42,14 @@ export function HomePage() {
   const { user } = useAuth();
 
   return (
-    <div className="mx-auto max-w-[1240px] border-x border-zinc-200 bg-white">
-      {/* Announcement Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-zinc-200 bg-blue-50 px-4 py-2 text-center font-mono text-[11px] text-zinc-900">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
+    <div className="mx-auto max-w-[1240px] border-x border-[#CFD6DC] bg-white">
+      {/* Announcement Strip (Incubyte Mint + Lime) */}
+      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[#CFD6DC] bg-incubyte-mint px-4 py-2 text-center font-mono text-[11px] text-zinc-900">
+        <span className="h-2 w-2 animate-pulse rounded-full bg-incubyte-teal" />
         <span>KATA · काता — Live Concerts, Theatre, Conferences &amp; Sports Across India</span>
         <Link
           to={user ? '/events' : '/auth'}
-          className="inline-flex items-center gap-1 font-bold text-blue-600 underline underline-offset-4 hover:text-blue-800"
+          className="inline-flex items-center gap-1 font-bold text-incubyte-teal underline underline-offset-4 hover:text-blue-600"
         >
           <span>{user ? 'Browse Shows' : 'Sign In'}</span>
           <ArrowRight className="h-3 w-3" />
@@ -57,19 +57,19 @@ export function HomePage() {
       </div>
 
       {/* 2-Column Split Hero */}
-      <section className="bg-dot-hero border-b border-zinc-200 px-6 py-12 sm:px-12 sm:py-16">
+      <section className="bg-dot-hero border-b border-[#CFD6DC] px-6 py-12 sm:px-12 sm:py-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Copy & CTAs */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#CFD6DC] bg-incubyte-mint px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-incubyte-teal shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-incubyte-teal" />
               <span>Kata · काता // Event Ticket Booking System</span>
             </div>
 
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-zinc-950 sm:text-6xl">
               Book live shows,
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 to-incubyte-teal bg-clip-text text-transparent">
                 without the chaos.
               </span>
             </h1>
@@ -80,13 +80,13 @@ export function HomePage() {
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
               Explore upcoming shows across Pune, Mumbai, Ahmedabad, Bengaluru, and Jaipur. Real-time
-              seat availability, instant M-Tickets, and effortless pre-show cancellations.
+              seat availability, scannable M-Tickets, and effortless pre-show cancellations.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to={user ? '/events' : '/auth'}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-950 bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[4px_4px_0px_0px_#09090B] transition hover:-translate-y-0.5 hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-950 bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[4px_4px_0px_0px_#014D43] transition hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 <span>{user ? 'Explore Upcoming Events' : 'Get Started / Sign In'}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -94,32 +94,32 @@ export function HomePage() {
               {user && user.role === 'admin' && (
                 <Link
                   to="/admin"
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-zinc-950"
+                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-incubyte-lime px-5 py-3 text-sm font-bold text-zinc-950 transition hover:border-zinc-950"
                 >
                   <span>Open Organizer Console</span>
                 </Link>
               )}
             </div>
 
-            {/* Clean wafer.ai typography stats row */}
+            {/* High-Contrast Stats Row */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-[#CFD6DC] bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Cities</p>
                 <p className="mt-1 font-display text-xl font-bold text-zinc-950">5+ Hubs</p>
               </div>
-              <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-[#CFD6DC] bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Guest Limit
                 </p>
-                <p className="mt-1 font-display text-xl font-bold text-blue-600">Max 4</p>
+                <p className="mt-1 font-display text-xl font-bold text-incubyte-teal">Max 4</p>
               </div>
-              <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-[#CFD6DC] bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Entry Pass
                 </p>
-                <p className="mt-1 font-display text-xl font-bold text-zinc-950">M-Ticket</p>
+                <p className="mt-1 font-display text-xl font-bold text-zinc-950">QR Pass</p>
               </div>
-              <div className="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-[#CFD6DC] bg-white p-3.5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                   Genres
                 </p>
@@ -135,12 +135,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Scrolling Live City & Show Marquee Ticker */}
-      <div className="overflow-hidden border-b border-zinc-200 bg-zinc-950 py-2.5 text-white">
+      {/* Scrolling Live City & Show Marquee Ticker (Incubyte Deep Teal + Lime) */}
+      <div className="overflow-hidden border-b border-[#CFD6DC] bg-incubyte-teal py-2.5 text-white">
         <div className="animate-marquee-scroll flex w-max items-center gap-8 whitespace-nowrap font-mono text-xs tracking-wider">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-incubyte-lime" />
               <span>{item}</span>
             </span>
           ))}
@@ -148,10 +148,10 @@ export function HomePage() {
       </div>
 
       {/* Platform Experience Grid */}
-      <section className="border-b border-zinc-200 px-6 py-14 sm:px-12">
+      <section className="border-b border-[#CFD6DC] px-6 py-14 sm:px-12">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-600">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-incubyte-teal">
               WHY BOOK WITH KATA
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
@@ -166,13 +166,13 @@ export function HomePage() {
             return (
               <div
                 key={item.tag}
-                className="group rounded-2xl border border-zinc-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-zinc-950 hover:shadow-[5px_5px_0px_0px_#2563EB] sm:p-7"
+                className="group rounded-2xl border border-[#CFD6DC] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-zinc-950 hover:shadow-[5px_5px_0px_0px_#014D43] sm:p-7"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold tracking-wider text-blue-600">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-incubyte-teal">
                     {item.tag}
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CFD6DC] bg-incubyte-mint text-incubyte-teal transition group-hover:bg-incubyte-teal group-hover:text-incubyte-lime">
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>

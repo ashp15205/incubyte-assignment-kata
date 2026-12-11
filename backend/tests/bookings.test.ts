@@ -188,6 +188,28 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
         .send({ tickets: 2 });
       expect(retry.status).toBe(201);
     });
+
+    it('prevents same user from bypassing the 4-ticket cap via concurrent requests', async () => {
+      const { token: adminToken } = await createTestUser('admin');
+      const { token: userToken } = await createTestUser('user');
+      const event = await seedEvent(adminToken, { seatsAvailable: 20 });
+
+      const [r1, r2] = await Promise.all([
+        request(app)
+          .post(`/api/events/${event.id}/book`)
+          .set('Authorization', `Bearer ${userToken}`)
+          .send({ tickets: 3 }),
+        request(app)
+          .post(`/api/events/${event.id}/book`)
+          .set('Authorization', `Bearer ${userToken}`)
+          .send({ tickets: 3 }),
+      ]);
+
+      expect([r1.status, r2.status].sort()).toEqual([201, 400]);
+
+      const updated = await prisma.event.findUnique({ where: { id: event.id } });
+      expect(updated?.seatsAvailable).toBe(17);
+    });
   });
 
   describe('POST /api/events/:id/add-seats (Admin only)', () => {

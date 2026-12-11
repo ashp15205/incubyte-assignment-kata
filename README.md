@@ -82,7 +82,7 @@ npm run lint
 npm run build
 ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full **46-test** & coverage summary.
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full **48-test** & coverage summary.
 
 ## API Endpoints
 

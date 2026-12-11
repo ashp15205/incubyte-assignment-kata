@@ -36,17 +36,27 @@ export function errorHandler(
     return;
   }
 
-  // Prisma unique constraint violation (P2002)
-  if (
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    (err as { code: string }).code === 'P2002'
-  ) {
-    res.status(409).json({
-      error: 'A record with this unique value already exists',
-    });
-    return;
+  // Prisma constraint / missing record errors
+  if (typeof err === 'object' && err !== null && 'code' in err) {
+    const code = (err as { code: string }).code;
+    if (code === 'P2002') {
+      res.status(409).json({
+        error: 'A record with this unique value already exists',
+      });
+      return;
+    }
+    if (code === 'P2003') {
+      res.status(400).json({
+        error: 'Referenced user or event record does not exist',
+      });
+      return;
+    }
+    if (code === 'P2025') {
+      res.status(404).json({
+        error: 'Requested record was not found',
+      });
+      return;
+    }
   }
 
   console.error('Unhandled error:', err);

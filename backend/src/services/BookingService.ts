@@ -58,7 +58,9 @@ export class BookingService {
     );
 
     if (!booking) {
-      throw new ValidationError('Unable to complete booking: insufficient seats or event has started');
+      throw new ValidationError(
+        'Unable to complete booking: insufficient seats, per-user ticket limit reached, or event has started'
+      );
     }
 
     return booking;

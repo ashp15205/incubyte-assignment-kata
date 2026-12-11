@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { createRateLimiter } from '../src/middleware/rateLimiter';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../src/errors/AppError';
 import {
   BookingRecord,
@@ -205,5 +206,24 @@ describe('Service Unit Tests (SOLID DIP/LSP with In-Memory Fakes)', () => {
     const cancelled = await service.cancelBooking('u1', booking.id);
     expect(cancelled.status).toBe('cancelled');
     expect(ev.seatsAvailable).toBe(5);
+  });
+
+  it('createRateLimiter allows requests up to maxRequests and returns 429 afterwards', () => {
+    const limiter = createRateLimiter({ windowMs: 60_000, maxRequests: 2, skipInTest: false });
+    const req = { ip: '127.0.0.1' } as never;
+    const status = vi.fn().mockReturnThis();
+    const json = vi.fn();
+    const res = { status, json } as never;
+    const next = vi.fn();
+
+    limiter(req, res, next);
+    limiter(req, res, next);
+    expect(next).toHaveBeenCalledTimes(2);
+
+    limiter(req, res, next);
+    expect(status).toHaveBeenCalledWith(429);
+    expect(json).toHaveBeenCalledWith(
+      expect.objectContaining({ error: expect.stringMatching(/too many requests/i) })
+    );
   });
 });

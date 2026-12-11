@@ -9,6 +9,15 @@ export default {
         mono: ['"Space Mono"', 'monospace'],
         hindi: ['"Noto Sans Devanagari"', '"Space Grotesk"', 'sans-serif'],
       },
+      colors: {
+        incubyte: {
+          teal: '#014D43',
+          deep: '#003642',
+          lime: '#D3FE73',
+          cyan: '#5DC6D6',
+          mint: '#F2FFF9',
+        },
+      },
       keyframes: {
         floatCard: {
           '0%, 100%': { transform: 'translateY(0px)' },

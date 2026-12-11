@@ -1,4 +1,5 @@
 import { Calendar, Check, Copy, MapPin, Printer, Ticket, User, X } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { BookingItem } from '../types';
 
@@ -8,43 +9,21 @@ interface TicketPassModalProps {
   onClose: () => void;
 }
 
-function buildQrGrid(seed: string): boolean[][] {
-  const size = 11;
-  const grid: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
-
-  const drawFinder = (r0: number, c0: number) => {
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        grid[r0 + r][c0 + c] = !(r === 1 && c === 1) || true;
-      }
-    }
-  };
-  drawFinder(0, 0);
-  drawFinder(0, size - 3);
-  drawFinder(size - 3, 0);
-
-  let hash = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      const inFinder =
-        (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
-      if (inFinder) continue;
-      hash = Math.imul(hash ^ (r * 31 + c), 16777619);
-      grid[r][c] = (hash & 1) === 1;
-    }
-  }
-  return grid;
-}
-
 export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassModalProps) {
   const [copied, setCopied] = useState(false);
   const passCode = `KT-${booking.id.slice(0, 8).toUpperCase()}`;
-  const qrGrid = buildQrGrid(booking.id);
+
+  const qrPayload = [
+    'KATA M-TICKET',
+    `Pass: ${passCode}`,
+    `Status: ${booking.status.toUpperCase()}`,
+    `Event: ${booking.event.name} (${booking.event.eventCode})`,
+    `Venue: ${booking.event.venue}`,
+    `Date: ${new Date(booking.event.dateTime).toLocaleString()}`,
+    `Guest: ${attendeeName || 'Registered Attendee'}`,
+    `Tickets: ${booking.tickets}`,
+    `Total Paid: INR ${booking.totalPrice}`,
+  ].join('\n');
 
   const handleCopy = async () => {
     await navigator.clipboard?.writeText(passCode).catch(() => {});
@@ -59,20 +38,20 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
       aria-modal="true"
       aria-label={`M-Ticket Pass ${passCode}`}
     >
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB]">
-        {/* Header */}
-        <div className="flex items-start justify-between border-b border-zinc-200 bg-zinc-950 px-6 py-5 text-white">
+      <div className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#014D43]">
+        {/* Header (Incubyte Deep Teal + Lime) */}
+        <div className="flex items-start justify-between border-b border-zinc-200 bg-incubyte-teal px-6 py-5 text-white">
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded bg-blue-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+              <span className="inline-flex items-center gap-1 rounded bg-incubyte-lime px-2 py-0.5 font-mono text-[11px] font-bold text-zinc-950">
                 <Ticket className="h-3 w-3" />
                 M-TICKET
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
                   booking.status === 'confirmed'
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-rose-500/20 text-rose-300'
+                    ? 'bg-emerald-400/20 text-incubyte-lime'
+                    : 'bg-rose-500/25 text-rose-200'
                 }`}
               >
                 {booking.status}
@@ -81,13 +60,13 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
             <h2 className="mt-2 font-display text-xl font-bold leading-snug text-white">
               {booking.event.name}
             </h2>
-            <p className="mt-0.5 font-mono text-xs text-blue-300">{booking.event.eventCode}</p>
+            <p className="mt-0.5 font-mono text-xs text-incubyte-cyan">{booking.event.eventCode}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close pass modal"
-            className="rounded-lg border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-300 transition hover:border-white hover:text-white"
+            className="rounded-lg border border-white/20 bg-white/10 p-1.5 text-white transition hover:bg-white/20"
           >
             <X className="h-4 w-4" />
           </button>
@@ -95,13 +74,16 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
 
         {/* Body */}
         <div className="p-6">
-          <div className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-dot-cobalt p-4">
-            <div className="space-y-1">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#CFD6DC] bg-incubyte-mint p-4">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-incubyte-teal">
                 Pass Code
               </p>
               <p className="font-mono text-lg font-bold tracking-wider text-zinc-950">
                 {passCode}
+              </p>
+              <p className="text-[11px] leading-snug text-zinc-600">
+                Scan QR at gate to view pass, guest &amp; seat details.
               </p>
               <button
                 type="button"
@@ -113,21 +95,18 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
               </button>
             </div>
 
-            {/* Deterministic QR Matrix */}
+            {/* Real Scannable QR Code SVG */}
             <div
-              className="grid grid-cols-11 gap-0.5 rounded-xl border border-zinc-300 bg-white p-2 shadow-sm"
+              className="shrink-0 rounded-xl border border-zinc-300 bg-white p-2.5 shadow-sm"
               aria-label="QR verification matrix"
             >
-              {qrGrid.flatMap((row, r) =>
-                row.map((filled, c) => (
-                  <span
-                    key={`${r}-${c}`}
-                    className={`h-2 w-2 rounded-[1px] ${
-                      filled ? 'bg-zinc-950' : 'bg-transparent'
-                    }`}
-                  />
-                ))
-              )}
+              <QRCodeSVG
+                value={qrPayload}
+                size={104}
+                level="M"
+                bgColor="#FFFFFF"
+                fgColor="#09090B"
+              />
             </div>
           </div>
 
@@ -137,7 +116,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
                 Venue
               </dt>
               <dd className="mt-1 flex items-center gap-1.5 font-semibold text-zinc-950">
-                <MapPin className="h-3.5 w-3.5 text-blue-600" />
+                <MapPin className="h-3.5 w-3.5 text-incubyte-teal" />
                 {booking.event.venue}
               </dd>
             </div>
@@ -146,7 +125,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
                 Date &amp; Time
               </dt>
               <dd className="mt-1 flex items-center gap-1.5 font-mono text-zinc-900">
-                <Calendar className="h-3.5 w-3.5 text-blue-600" />
+                <Calendar className="h-3.5 w-3.5 text-incubyte-teal" />
                 {new Date(booking.event.dateTime).toLocaleString()}
               </dd>
             </div>
@@ -155,7 +134,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
                 Guest
               </dt>
               <dd className="mt-1 flex items-center gap-1.5 font-semibold text-zinc-950">
-                <User className="h-3.5 w-3.5 text-blue-600" />
+                <User className="h-3.5 w-3.5 text-incubyte-teal" />
                 {attendeeName || 'Registered Attendee'}
               </dd>
             </div>
