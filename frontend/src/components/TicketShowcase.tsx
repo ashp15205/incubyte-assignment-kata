@@ -79,10 +79,10 @@ export function TicketShowcase() {
           <div className="animate-shimmer-slide pointer-events-none absolute inset-y-0 w-1/3 skew-x-12 bg-gradient-to-r from-transparent via-incubyte-lime/30 to-transparent" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-incubyte-lime text-zinc-950">
                 <Ticket className="h-4 w-4" />
               </span>
-              <span className="font-mono text-xs font-bold tracking-wider text-incubyte-cyan">
+              <span className="font-mono text-xs font-bold tracking-wider text-white">
                 {current.code}
               </span>
             </div>

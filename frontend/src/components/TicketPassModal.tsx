@@ -60,7 +60,7 @@ export function TicketPassModal({ booking, attendeeName, onClose }: TicketPassMo
             <h2 className="mt-2 font-display text-xl font-bold leading-snug text-white">
               {booking.event.name}
             </h2>
-            <p className="mt-0.5 font-mono text-xs text-incubyte-cyan">{booking.event.eventCode}</p>
+            <p className="mt-0.5 font-mono text-xs text-white/80">{booking.event.eventCode}</p>
           </div>
           <button
             type="button"
