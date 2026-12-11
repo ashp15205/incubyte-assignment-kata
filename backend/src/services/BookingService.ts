@@ -1,3 +1,4 @@
+import { env } from '../config/env';
 import { ForbiddenError, NotFoundError, ValidationError } from '../errors/AppError';
 import {
   BookingRecord,
@@ -36,12 +37,24 @@ export class BookingService {
       );
     }
 
+    const maxPerUser = env.maxTicketsPerUserPerEvent;
+    const alreadyBooked = await this.bookingRepository.countConfirmedTicketsForUserEvent(
+      userId,
+      eventId
+    );
+    if (alreadyBooked + tickets > maxPerUser) {
+      throw new ValidationError(
+        `Maximum ${maxPerUser} tickets allowed per user for an event (you already hold ${alreadyBooked})`
+      );
+    }
+
     const totalPrice = Number((event.ticketPrice * tickets).toFixed(2));
     const booking = await this.bookingRepository.bookTicketsAtomically(
       userId,
       eventId,
       tickets,
-      totalPrice
+      totalPrice,
+      maxPerUser
     );
 
     if (!booking) {

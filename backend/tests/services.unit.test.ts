@@ -97,14 +97,24 @@ class InMemoryBookingRepository implements IBookingRepository {
     return results;
   }
 
+  async countConfirmedTicketsForUserEvent(userId: string, eventId: string): Promise<number> {
+    return this.bookings
+      .filter((b) => b.userId === userId && b.eventId === eventId && b.status === 'confirmed')
+      .reduce((sum, b) => sum + b.tickets, 0);
+  }
+
   async bookTicketsAtomically(
     userId: string,
     eventId: string,
     tickets: number,
-    totalPrice: number
+    totalPrice: number,
+    maxTicketsPerUser: number
   ): Promise<BookingRecord | null> {
+    const already = await this.countConfirmedTicketsForUserEvent(userId, eventId);
     const ev = await this.eventRepo.findById(eventId);
-    if (!ev || ev.seatsAvailable < tickets || ev.dateTime <= new Date()) return null;
+    if (!ev || already + tickets > maxTicketsPerUser || ev.seatsAvailable < tickets || ev.dateTime <= new Date()) {
+      return null;
+    }
     ev.seatsAvailable -= tickets;
     const record: BookingRecord = {
       id: `bk-${this.bookings.length + 1}`,

@@ -21,17 +21,35 @@ export class PrismaBookingRepository implements IBookingRepository {
     });
   }
 
+  async countConfirmedTicketsForUserEvent(userId: string, eventId: string): Promise<number> {
+    const agg = await prisma.booking.aggregate({
+      where: { userId, eventId, status: 'confirmed' },
+      _sum: { tickets: true },
+    });
+    return agg._sum.tickets ?? 0;
+  }
+
   /**
-   * Atomically decrements event seats only if enough seats remain and the event
-   * has not started yet, then inserts the booking record inside the same transaction.
+   * Atomically verifies per-user ticket allowance, decrements event seats only if
+   * enough seats remain and the event has not started yet, then inserts the booking.
    */
   async bookTicketsAtomically(
     userId: string,
     eventId: string,
     tickets: number,
-    totalPrice: number
+    totalPrice: number,
+    maxTicketsPerUser: number
   ): Promise<BookingRecord | null> {
     return prisma.$transaction(async (tx) => {
+      const existingAgg = await tx.booking.aggregate({
+        where: { userId, eventId, status: 'confirmed' },
+        _sum: { tickets: true },
+      });
+      const alreadyBooked = existingAgg._sum.tickets ?? 0;
+      if (alreadyBooked + tickets > maxTicketsPerUser) {
+        return null;
+      }
+
       const updated = await tx.event.updateMany({
         where: {
           id: eventId,
