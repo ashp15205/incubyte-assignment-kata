@@ -1,22 +1,22 @@
-# Test Report — Event Ticket Booking System
+# Test Report — KataPass · कातापास (Event Ticket Booking System)
 
 ## Summary
 
 | Suite | Test Files | Total Tests | Passed | Failed |
 | --- | --- | --- | --- | --- |
 | Backend (`vitest run --coverage`) | 4 (`auth.test.ts`, `events.test.ts`, `bookings.test.ts`, `services.unit.test.ts`) | 32 | 32 | 0 |
-| Frontend (`vitest run --coverage`) | 4 (`EventCard.test.tsx`, `BookingModal.test.tsx`, `SearchFilterBar.test.tsx`, `MyBookingsPage.test.tsx`) | 7 | 7 | 0 |
-| **Total** | **8** | **39** | **39** | **0** |
+| Frontend (`vitest run --coverage`) | 4 (`EventCard.test.tsx`, `BookingModal.test.tsx`, `SearchFilterBar.test.tsx`, `MyBookingsPage.test.tsx`) | 9 | 9 | 0 |
+| **Total** | **8** | **41** | **41** | **0** |
 
 ## Backend Coverage (`v8`)
 
-- **All files:** 95.15% Statements | 86.09% Branches | 98.55% Functions | 95.15% Lines
-- `src/services/*`: **100%** Statements
+- **All files:** 94.51% Statements | 85.12% Branches | 97.22% Functions | 94.51% Lines
+- `src/services/*`: **98.82%** Statements
 - `src/validators/*`: **100%** Statements
 - `src/routes/*`: **100%** Statements
 - `src/errors/AppError.ts`: **100%** Statements
-- `src/repositories/prisma/*`: **98.78%** Statements
-- `src/controllers/*`: **90.24%** Statements
+- `src/repositories/prisma/*`: **96.51%** Statements
+- `src/controllers/*`: **90.90%** Statements
 
 ## Covered Scenarios
 
@@ -31,10 +31,10 @@
 ### Events (`tests/events.test.ts`)
 - Unauthenticated access blocked (`401 Unauthorized`)
 - Admin-only creation, update, and deletion (`403 Forbidden` for regular users)
-- Unique `eventCode` enforcement on create & update (`409 Conflict`), while allowing an event to retain its own code on update
+- Case-insensitive `eventCode` uniqueness (`rock-01` vs `ROCK-01` -> `409 Conflict`), while allowing an event to retain its own code on update
 - Input validation for negative price, fractional/negative seats, empty update body, and non-existent event IDs (`404`)
-- Upcoming events filter (past events excluded, sorted ascending by `dateTime`)
-- Case-insensitive multi-criteria search (`name`, `venue`, `category`, `startDate`/`endDate` including `YYYY-MM-DD` end-of-day, `minPrice`/`maxPrice`), empty query param tolerance, and inverted range rejection (`400`)
+- Upcoming events filter (past events excluded, sorted ascending by `dateTime`) and single event lookup (`GET /api/events/:id`)
+- Case-insensitive multi-criteria search (`name`, `venue`, `category`, `startDate`/`endDate` including `YYYY-MM-DD` end-of-day, `minPrice`/`maxPrice`), default exclusion of past events in search, empty query param tolerance, and inverted range rejection (`400`)
 
 ### Bookings (`tests/bookings.test.ts`)
 - Atomic ticket booking with `totalPrice` snapshot (`ticketPrice * tickets`) and `seatsAvailable` decrement
@@ -51,6 +51,6 @@
 
 ### Frontend (`frontend/tests/`)
 - `EventCard`: renders event details and disables `Book` when sold out or started
-- `BookingModal`: computes live total price, submits valid ticket counts, and validates invalid/excess ticket counts inline
+- `BookingModal`: computes live total price, submits valid ticket counts, validates invalid/excess counts inline, and supports `+`/`-` stepper buttons bounded by available seats
 - `SearchFilterBar`: submits filter criteria and resets cleanly
-- `MyBookingsPage`: displays bookings and renders `Cancel Booking` only for confirmed upcoming events
+- `MyBookingsPage`: displays ticket stubs, filters by `confirmed`/`cancelled` tabs, and renders `Cancel Booking` only for confirmed upcoming events

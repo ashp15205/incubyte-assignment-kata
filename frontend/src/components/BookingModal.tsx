@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { X } from 'lucide-react';
+import { Minus, Plus, Ticket, X } from 'lucide-react';
 import { EventItem } from '../types';
 
 interface BookingModalProps {
@@ -19,6 +19,13 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
       ? parsedTickets
       : 0;
   const total = (event.ticketPrice * validPreviewCount).toFixed(2);
+
+  const stepTickets = (delta: number) => {
+    setError(null);
+    const current = Number.isInteger(parsedTickets) && parsedTickets >= 1 ? parsedTickets : 1;
+    const next = Math.min(event.seatsAvailable, Math.max(1, current + delta));
+    setTicketsInput(String(next));
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -45,64 +52,106 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-indigo-400">
-              {event.eventCode}
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-white">{event.name}</h2>
-            <p className="text-sm text-slate-400">{event.venue}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="ticket-count" className="block text-sm font-medium text-slate-300">
-              Number of Tickets (Max {event.seatsAvailable})
-            </label>
-            <input
-              id="ticket-count"
-              type="number"
-              min={1}
-              max={event.seatsAvailable}
-              step={1}
-              value={ticketsInput}
-              onChange={(e) => setTicketsInput(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-
-          <div className="flex items-center justify-between rounded-xl bg-slate-950 px-4 py-3 text-sm">
-            <span className="text-slate-400">Total Amount</span>
-            <span className="text-lg font-bold text-white">₹{Number(total).toLocaleString()}</span>
-          </div>
-
-          {error && (
-            <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-400">{error}</p>
-          )}
-
-          <div className="flex justify-end gap-3 pt-2">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-zinc-950 bg-white shadow-[6px_6px_0px_0px_#2563EB]">
+        <div className="bg-dot-matrix-blue border-b border-zinc-200 px-6 py-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-blue-700">
+                  <Ticket className="h-3 w-3" />
+                  {event.eventCode}
+                </span>
+                <span className="font-hindi text-xs text-zinc-500">टिकट बुकिंग</span>
+              </div>
+              <h2 className="mt-2 text-xl font-bold text-zinc-950">{event.name}</h2>
+              <p className="text-sm text-zinc-600">{event.venue}</p>
+            </div>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800"
+              aria-label="Close modal"
+              className="rounded-lg border border-zinc-200 bg-white p-1.5 text-zinc-500 transition hover:border-zinc-950 hover:text-zinc-950"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-6">
+          <div>
+            <div className="flex items-center justify-between">
+              <label htmlFor="ticket-count" className="block text-sm font-semibold text-zinc-900">
+                Number of Tickets (Max {event.seatsAvailable})
+              </label>
+              <span className="font-mono text-xs text-zinc-500">
+                ₹{event.ticketPrice.toLocaleString()} / seat
+              </span>
+            </div>
+
+            <div className="mt-2 flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Decrease tickets"
+                onClick={() => stepTickets(-1)}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-300 bg-zinc-50 text-zinc-800 hover:border-zinc-950 hover:bg-zinc-100"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <input
+                id="ticket-count"
+                type="number"
+                min={1}
+                max={event.seatsAvailable}
+                step={1}
+                value={ticketsInput}
+                onChange={(e) => {
+                  setError(null);
+                  setTicketsInput(e.target.value);
+                }}
+                className="h-11 w-full rounded-xl border border-zinc-300 bg-white px-3.5 text-center font-display text-xl font-bold text-zinc-950 focus:border-blue-600 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="Increase tickets"
+                onClick={() => stepTickets(1)}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-300 bg-zinc-50 text-zinc-800 hover:border-zinc-950 hover:bg-zinc-100"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3">
+            <div>
+              <p className="text-xs font-medium text-zinc-500">Total Amount · कुल राशि</p>
+              <p className="font-mono text-xs text-zinc-400">
+                {validPreviewCount} × ₹{event.ticketPrice.toLocaleString()}
+              </p>
+            </div>
+            <span className="font-display text-2xl font-extrabold text-blue-600">
+              ₹{Number(total).toLocaleString()}
+            </span>
+          </div>
+
+          {error && (
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
+              {error}
+            </p>
+          )}
+
+          <div className="flex justify-end gap-3 pt-1">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-950"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+              className="rounded-xl border border-zinc-950 bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-[2px_2px_0px_0px_#09090B] transition hover:bg-blue-700 disabled:opacity-60"
             >
               {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>

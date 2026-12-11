@@ -1,11 +1,11 @@
-# StagePass — Event Ticket Booking System
+# KataPass · कातापास — Event Ticket Booking Kata
 
-A full-stack Event Ticket Booking System built following **Test-Driven Development (Red-Green-Refactor)**, **SOLID principles**, and **clean layered architecture**.
+> **Kata · काता (अभ्यास)** — A full-stack Event Ticket Booking System built following **Red-Green-Refactor TDD**, **SOLID architecture**, atomic database transactions, and a precision developer-craft UI inspired by [context.dev](https://www.context.dev/) with bilingual English + Hindi branding.
 
 ## Tech Stack
 
 - **Backend:** Node.js, TypeScript, Express, Prisma ORM (SQLite), Zod, JWT (`jsonwebtoken`), `bcryptjs`
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, Lucide Icons
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, Lucide Icons (`Rethink Sans`, `Doto`, `JetBrains Mono`, `Noto Sans Devanagari`)
 - **Testing & CI:** Vitest, Supertest, React Testing Library, GitHub Actions
 
 ## Architecture & SOLID Design
@@ -14,8 +14,8 @@ A full-stack Event Ticket Booking System built following **Test-Driven Developme
 backend/src/
 ├── config/          # Environment variables & Prisma singleton
 ├── errors/          # AppError hierarchy (OCP: extend without editing errorHandler)
-├── middleware/      # JWT authentication, Admin role guard, centralized error handler
-├── validators/      # Zod schemas (SRP: input validation isolated from business logic)
+├── middleware/      # JWT authentication, Admin role guard, JSON/404/Prisma error handler
+├── validators/      # Zod schemas (SRP: input validation & normalization isolated)
 ├── repositories/
 │   ├── interfaces/  # IUserRepository, IEventRepository, IBookingRepository (ISP & DIP)
 │   └── prisma/      # Prisma implementations with atomic $transaction updates (LSP)
@@ -24,7 +24,16 @@ backend/src/
 └── routes/          # Express route wiring
 ```
 
-- **Atomic Seat Inventory & Cancellation:** `PrismaBookingRepository` uses `prisma.$transaction` with conditional `updateMany` checks (`seatsAvailable >= tickets` and `dateTime > now` for booking; `status === 'confirmed'` for cancellation) to prevent overselling or double-cancellation under concurrent requests.
+## Ambiguities Identified & Resolved
+
+1. **Case-Insensitive `eventCode` Uniqueness:** Event codes are trimmed and normalized to uppercase on create/update so `"rock-01"` cannot collide with `"ROCK-01"`.
+2. **Default Search Scope:** `GET /api/events/search` excludes expired past events by default unless a `startDate` or admin `includePast=true` is provided, preventing stale events from leaking into user search results.
+3. **Date-Only `endDate` Boundary:** Passing `endDate=YYYY-MM-DD` (such as from HTML `<input type="date">`) expands to `23:59:59.999Z` so events occurring later that day are included; inverted price or date ranges return `400`.
+4. **Empty Query Parameters:** Blank search params (`?name=&minPrice=&startDate=`) are preprocessed to `undefined` instead of coercing `""` to `0` or failing date parsing.
+5. **Concurrent Booking & Double-Cancellation Races:** `PrismaBookingRepository` wraps seat decrements and cancellations in `prisma.$transaction` with conditional `updateMany` checks (`seatsAvailable >= tickets` and `dateTime > now`; `status === 'confirmed'`).
+6. **Price Snapshot Integrity:** `totalPrice` is computed and persisted at booking time (`ticketPrice * tickets`) so later admin price edits never mutate historical bookings.
+7. **Privilege Escalation Guard:** `POST /api/auth/register` ignores any client-supplied `role` field and always provisions `'user'`.
+8. **Malformed JSON & Unknown Routes:** Body-parser `SyntaxError` returns `400 Invalid JSON payload` and unmatched paths return JSON `404`.
 
 ## Local Setup
 
@@ -45,7 +54,7 @@ npx prisma generate
 npx prisma db push
 npm run seed
 ```
-Seeded demo accounts:
+Seeded demo accounts (also available via 1-click **Fill User / Fill Admin** buttons on `/auth`):
 - **User:** `user@incubyte.co` / `User@123`
 - **Admin:** `admin@incubyte.co` / `Admin@123`
 
@@ -73,7 +82,7 @@ npm run lint
 npm run build
 ```
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the full test & coverage summary.
+See [TEST_REPORT.md](./TEST_REPORT.md) for the full 41-test & coverage summary.
 
 ## API Endpoints
 
@@ -81,19 +90,20 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test & coverage summary.
 | --- | --- | --- | --- |
 | POST | `/api/auth/register` | Public | Register a new user |
 | POST | `/api/auth/login` | Public | Log in and receive JWT |
-| GET | `/api/events` | Authenticated | List upcoming events |
+| GET | `/api/events` | Authenticated | List upcoming events (`?includePast=true` for Admin) |
 | GET | `/api/events/search` | Authenticated | Search by name, venue, category, date range, price range |
+| GET | `/api/events/:id` | Authenticated | Get single event details |
 | POST | `/api/events` | Admin | Create an event |
 | PUT | `/api/events/:id` | Admin | Update an event |
 | DELETE | `/api/events/:id` | Admin | Delete an event |
-| POST | `/api/events/:id/book` | Authenticated | Book tickets for an event |
+| POST | `/api/events/:id/book` | Authenticated | Book tickets atomically |
 | POST | `/api/events/:id/add-seats` | Admin | Add seats to an event |
 | GET | `/api/bookings/me` | Authenticated | List logged-in user's bookings |
 | POST | `/api/bookings/:id/cancel` | Authenticated (Owner) | Cancel a booking before event start |
 
 ## Screenshots
 
-> Add screenshots of the Upcoming Events dashboard, Booking modal, My Bookings page, and Admin panel after running locally or deploying.
+> Add screenshots of the Login/Register split card, Upcoming Events dot-matrix dashboard, Booking Modal, My Bookings ticket stubs, and Admin Console after running locally or deploying.
 
 ## My AI Usage
 
@@ -101,10 +111,10 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test & coverage summary.
 - **Antigravity (Gemini):** Used as a pair-programming assistant throughout the kata.
 
 ### How I Used AI
-- Brainstormed the layered SOLID repository/service architecture and Prisma schema (`User`, `Event`, `Booking`).
-- Followed a strict **Red-Green-Refactor** workflow: wrote failing Supertest integration tests for Auth, Events, and Bookings first, verified failures, then implemented the minimal repository/service/controller code to make each suite pass.
-- Generated initial React + Tailwind component scaffolding (`EventCard`, `BookingModal`, `SearchFilterBar`, `AdminPage`) and React Testing Library component tests; caught and fixed a controlled-input UX bug in `BookingModal` surfaced by the component test.
+- Brainstormed the layered SOLID repository/service architecture, Prisma schema (`User`, `Event`, `Booking`), and edge-case resolutions.
+- Followed a strict **Red-Green-Refactor** workflow: wrote failing Supertest integration tests for Auth, Events, Bookings, concurrency races, and ambiguities first, verified failures, then implemented minimal code to turn each suite green.
+- Redesigned the React + Tailwind UI inspired by `context.dev` (dot-matrix surfaces, cobalt/ink contrast, `Rethink Sans` + `Doto` + `Noto Sans Devanagari` typography) with KataPass / कातापास Indian craftsmanship branding, and added React Testing Library component tests.
 - Added the GitHub Actions CI pipeline and documentation.
 
 ### Reflection
-Using AI within a disciplined TDD loop kept the feedback cycle fast while ensuring every business rule (unique event codes, whole-number ticket validation, past-event guards, owner-only cancellation, and atomic seat updates) was verified by automated tests before moving forward. Full, unedited session logs are preserved in [`prompts/`](./prompts/).
+Using AI inside a strict TDD loop accelerated scaffolding and UI craft while letting automated tests catch real edge cases early—such as empty search query coercion, malformed JSON returning 500s, and controlled numeric input handling in the booking modal. Full, unedited session logs are preserved in [`prompts/`](./prompts/).

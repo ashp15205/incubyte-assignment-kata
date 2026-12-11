@@ -37,7 +37,10 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  getUpcomingEvents: () => request<EventItem[]>('/events'),
+  getUpcomingEvents: (includePast = false) =>
+    request<EventItem[]>(includePast ? '/events?includePast=true' : '/events'),
+
+  getEventById: (id: string) => request<EventItem>(`/events/${id}`),
 
   searchEvents: (params: EventSearchParams) => {
     const query = new URLSearchParams();

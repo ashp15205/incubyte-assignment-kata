@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Terminal } from 'lucide-react';
 import { api } from '../api/client';
 import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
@@ -44,30 +45,68 @@ export function EventsDashboard() {
 
   const handleBookConfirm = async (eventId: string, tickets: number) => {
     const booking = await api.bookTickets(eventId, tickets);
-    setToast(`Confirmed ${booking.tickets} ticket(s) — Total ₹${booking.totalPrice}`);
+    setToast(`Pass confirmed: ${booking.tickets} ticket(s) — Total ₹${booking.totalPrice}`);
     await loadUpcoming();
-    setTimeout(() => setToast(null), 4000);
+    setTimeout(() => setToast(null), 5000);
   };
+
+  const totalSeats = events.reduce((acc, ev) => acc + ev.seatsAvailable, 0);
+  const distinctCategories = new Set(events.map((ev) => ev.category)).size;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">Upcoming Events</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Discover concerts, conferences, sports, and theatre near you.
-        </p>
-      </div>
+      {/* context.dev-inspired dot-matrix hero bento */}
+      <section className="bg-dot-matrix-blue mb-6 rounded-3xl border border-zinc-200 p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 font-mono text-xs font-medium text-blue-700">
+              <span className="h-2 w-2 rounded-full bg-blue-600" />
+              <span>LIVE INVENTORY · कातापास KATA</span>
+            </div>
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl">
+              Upcoming Events{' '}
+              <span className="font-hindi font-semibold text-blue-600">· आगामी कार्यक्रम</span>
+            </h1>
+            <p className="mt-2 max-w-xl text-sm text-zinc-600">
+              Curated concerts, craftsmanship summits, stadium clashes, and theatre across India —
+              backed by atomic seat reservations.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Events</p>
+              <p className="font-display text-2xl font-extrabold text-zinc-950">{events.length}</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                Open Seats
+              </p>
+              <p className="font-display text-2xl font-extrabold text-blue-600">{totalSeats}</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                Genres
+              </p>
+              <p className="font-display text-2xl font-extrabold text-zinc-950">
+                {distinctCategories}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <SearchFilterBar onSearch={handleSearch} onReset={loadUpcoming} />
 
       {toast && (
-        <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-          {toast}
+        <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+          <Terminal className="h-4 w-4 text-emerald-600" />
+          <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div className="mt-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
           {error}
         </div>
       )}
@@ -77,14 +116,18 @@ export function EventsDashboard() {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50"
+              className="h-64 animate-pulse rounded-2xl border border-zinc-200 bg-zinc-100"
             />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center">
-          <p className="text-base font-medium text-slate-300">No events match your criteria.</p>
-          <p className="mt-1 text-sm text-slate-500">Try clearing your filters or check back soon.</p>
+        <div className="mt-10 rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center">
+          <p className="text-base font-semibold text-zinc-800">
+            No upcoming events match your criteria.
+          </p>
+          <p className="mt-1 font-hindi text-sm text-zinc-500">
+            कोई कार्यक्रम नहीं मिला — कृपया फ़िल्टर रीसेट करें।
+          </p>
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

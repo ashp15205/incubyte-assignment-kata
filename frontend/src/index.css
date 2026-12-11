@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .bg-dot-matrix {
+    background-color: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .bg-dot-matrix-blue {
+    background-color: #f8fafc;
+    background-image: radial-gradient(rgba(37, 99, 235, 0.24) 1.25px, transparent 1.25px);
+    background-size: 14px 14px;
+  }
+
+  .bg-dot-matrix-cobalt {
+    background-color: #2563eb;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.25px, transparent 1.25px);
+    background-size: 14px 14px;
+  }
+}

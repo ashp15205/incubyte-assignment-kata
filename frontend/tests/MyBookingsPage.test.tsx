@@ -103,4 +103,18 @@ describe('MyBookingsPage', () => {
     await user.click(cancelButtons[0]);
     expect(api.cancelBooking).toHaveBeenCalledWith('bk-1');
   });
+
+  it('filters bookings by Confirmed and Cancelled tabs', async () => {
+    vi.mocked(api.getMyBookings).mockResolvedValue(mockBookings);
+    const user = userEvent.setup();
+
+    render(<MyBookingsPage />);
+    await waitFor(() => {
+      expect(screen.getByText('Upcoming Concert')).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole('button', { name: 'cancelled' }));
+    expect(screen.getByText('Cancelled Show')).toBeInTheDocument();
+    expect(screen.queryByText('Upcoming Concert')).not.toBeInTheDocument();
+  });
 });

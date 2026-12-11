@@ -24,36 +24,45 @@ export function AppRoutes() {
   const { token } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="bg-dot-matrix flex min-h-screen flex-col text-zinc-950">
       <Navbar />
-      <Routes>
-        <Route path="/auth" element={token ? <Navigate to="/" replace /> : <AuthPage />} />
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <EventsDashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/bookings"
-          element={
-            <ProtectedRoute>
-              <MyBookingsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin"
-          element={
-            <AdminRoute>
-              <AdminPage />
-            </AdminRoute>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <div className="flex-1">
+        <Routes>
+          <Route path="/auth" element={token ? <Navigate to="/" replace /> : <AuthPage />} />
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <EventsDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookings"
+            element={
+              <ProtectedRoute>
+                <MyBookingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+      {token && (
+        <footer className="border-t border-zinc-200 bg-white/90 py-4 text-center text-xs text-zinc-500">
+          <span className="font-display font-bold text-zinc-900">KataPass</span> ·{' '}
+          <span className="font-hindi text-blue-600">कातापास</span> — Built as a Software
+          Craftsmanship Kata (TDD · SOLID · Atomic Transactions)
+        </footer>
+      )}
     </div>
   );
 }

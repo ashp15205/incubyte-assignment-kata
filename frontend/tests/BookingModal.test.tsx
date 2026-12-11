@@ -55,4 +55,18 @@ describe('BookingModal', () => {
     expect(screen.getByText(/whole number of at least 1/i)).toBeInTheDocument();
     expect(onConfirm).not.toHaveBeenCalled();
   });
+
+  it('supports + and - stepper buttons bounded by available seats', async () => {
+    const onConfirm = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+
+    render(<BookingModal event={sampleEvent} onClose={vi.fn()} onConfirm={onConfirm} />);
+
+    await user.click(screen.getByRole('button', { name: /increase tickets/i }));
+    await user.click(screen.getByRole('button', { name: /increase tickets/i }));
+    expect(screen.getByLabelText(/number of tickets/i)).toHaveValue(3);
+
+    await user.click(screen.getByRole('button', { name: /decrease tickets/i }));
+    expect(screen.getByLabelText(/number of tickets/i)).toHaveValue(2);
+  });
 });
