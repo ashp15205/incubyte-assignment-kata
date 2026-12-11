@@ -3,6 +3,7 @@ import express, { Express } from 'express';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter } from './routes/auth.routes';
+import { createEventRouter } from './routes/event.routes';
 
 export function createApp(): Express {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp(): Express {
   });
 
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/events', createEventRouter());
 
   app.use(errorHandler);
 
