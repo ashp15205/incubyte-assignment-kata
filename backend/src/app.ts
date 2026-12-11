@@ -20,6 +20,10 @@ export function createApp(): Express {
   app.use('/api/events', createEventRouter());
   app.use('/api/bookings', createBookingRouter());
 
+  app.use((_req, res) => {
+    res.status(404).json({ error: 'Route not found' });
+  });
+
   app.use(errorHandler);
 
   return app;

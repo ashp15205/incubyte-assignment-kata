@@ -20,6 +20,14 @@ export function errorHandler(
     return;
   }
 
+  // Express body-parser throws SyntaxError on malformed JSON payloads
+  if (err instanceof SyntaxError && 'body' in err) {
+    res.status(400).json({
+      error: 'Invalid JSON payload',
+    });
+    return;
+  }
+
   if (err instanceof ZodError) {
     const details = err.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; ');
     res.status(400).json({
