@@ -58,33 +58,33 @@ export function MyBookingsPage() {
     statusFilter === 'all' ? bookings : bookings.filter((b) => b.status === statusFilter);
 
   return (
-    <main className="mx-auto min-h-[calc(100vh-110px)] max-w-[1240px] border-x border-[#E5DEC9] bg-cream-soft px-4 py-8 sm:px-8">
-      <div className="bg-dot-warm mb-6 rounded-3xl border border-[#E5DEC9] p-6 sm:p-8">
+    <main className="mx-auto min-h-[calc(100vh-110px)] max-w-[1240px] border-x border-zinc-200 bg-white px-4 py-8 sm:px-8">
+      <div className="bg-dot-cobalt mb-6 rounded-3xl border border-zinc-200 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-saffron">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
               M-TICKET PASSES · मेरी बुकिंग
             </p>
-            <h1 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
-              My Bookings
-            </h1>
+            <h1 className="mt-1 text-2xl font-extrabold text-zinc-950 sm:text-3xl">My Bookings</h1>
             <p className="mt-1 text-sm text-zinc-600">
               Your digital passes, locked prices, and instant pre-show cancellation.
             </p>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2">
+            <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Confirmed</p>
-              <p className="font-display text-xl font-bold text-forest">{confirmedCount}</p>
+              <p className="font-display text-xl font-extrabold text-emerald-600">
+                {confirmedCount}
+              </p>
             </div>
-            <div className="rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2">
+            <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Cancelled</p>
-              <p className="font-display text-xl font-bold text-rose-600">{cancelledCount}</p>
+              <p className="font-display text-xl font-extrabold text-rose-600">{cancelledCount}</p>
             </div>
-            <div className="rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2">
+            <div className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2 shadow-sm">
               <p className="font-mono text-[10px] uppercase text-zinc-500">Active ₹</p>
-              <p className="font-display text-xl font-bold text-ink">
+              <p className="font-display text-xl font-extrabold text-blue-600">
                 ₹{activeSpend.toLocaleString()}
               </p>
             </div>
@@ -99,8 +99,8 @@ export function MyBookingsPage() {
               onClick={() => setStatusFilter(tab)}
               className={`rounded-full border px-3.5 py-1 text-xs font-semibold capitalize transition ${
                 statusFilter === tab
-                  ? 'border-forest bg-forest text-cream-soft'
-                  : 'border-[#E5DEC9] bg-white text-zinc-600 hover:border-forest/60'
+                  ? 'border-zinc-950 bg-blue-600 text-white'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-blue-400'
               }`}
             >
               {tab}
@@ -120,14 +120,14 @@ export function MyBookingsPage() {
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="h-32 animate-pulse rounded-2xl border border-[#E5DEC9] bg-cream-sand"
+              className="h-32 animate-pulse rounded-2xl border border-zinc-200 bg-zinc-100"
             />
           ))}
         </div>
       ) : visibleBookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D8D0C1] bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center">
           <Ticket className="mx-auto h-10 w-10 text-zinc-400" />
-          <p className="mt-3 text-base font-semibold text-ink">No bookings yet</p>
+          <p className="mt-3 text-base font-bold text-zinc-900">No bookings yet</p>
           <p className="mt-1 text-sm text-zinc-500">
             Browse upcoming events and reserve your seats.
           </p>
@@ -142,50 +142,50 @@ export function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white transition hover:border-forest sm:flex-row"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[3px_3px_0px_0px_rgba(9,9,11,0.04)] transition hover:border-zinc-950 sm:flex-row"
               >
                 <div className="flex-1 p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${
                         booking.status === 'confirmed'
-                          ? 'border-[#CFE3DF] bg-forest-soft text-forest'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                           : 'border-rose-200 bg-rose-50 text-rose-700'
                       }`}
                     >
                       {booking.status}
                     </span>
-                    <span className="rounded border border-[#E5DEC9] bg-cream px-2 py-0.5 font-mono text-[11px] text-zinc-600">
+                    <span className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-600">
                       {booking.event.eventCode}
                     </span>
                     {booking.status === 'confirmed' && (
                       <button
                         type="button"
                         onClick={() => void handleCopyPass(booking.id)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#DCD6F7] bg-lavender-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink hover:border-lavender"
+                        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-blue-700 hover:border-blue-600"
                       >
                         <QrCode className="h-3 w-3" />
                         <span>{passCode}</span>
                         {copiedId === booking.id ? (
-                          <Check className="h-3 w-3 text-forest" />
+                          <Check className="h-3 w-3 text-emerald-700" />
                         ) : (
-                          <Copy className="h-3 w-3 text-zinc-500" />
+                          <Copy className="h-3 w-3 text-blue-500" />
                         )}
                       </button>
                     )}
                   </div>
 
-                  <h2 className="mt-2.5 font-display text-lg font-bold text-ink">
+                  <h2 className="mt-2.5 text-lg font-extrabold text-zinc-950">
                     {booking.event.name}
                   </h2>
 
                   <div className="mt-2 flex flex-wrap gap-4 text-sm text-zinc-600">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs">
-                      <Calendar className="h-4 w-4 text-forest" />
+                      <Calendar className="h-4 w-4 text-blue-600" />
                       {new Date(booking.event.dateTime).toLocaleString()}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium">
-                      <MapPin className="h-4 w-4 text-forest" />
+                      <MapPin className="h-4 w-4 text-blue-600" />
                       {booking.event.venue}
                     </span>
                   </div>
@@ -196,12 +196,12 @@ export function MyBookingsPage() {
                 </div>
 
                 {/* Perforated Ticket Stub */}
-                <div className="flex items-center justify-between gap-4 border-t border-dashed border-[#D8D0C1] bg-saffron-soft/70 p-5 sm:w-56 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0">
+                <div className="flex items-center justify-between gap-4 border-t border-dashed border-zinc-300 bg-blue-50/40 p-5 sm:w-56 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0">
                   <div className="text-left sm:text-right">
                     <p className="font-mono text-xs text-zinc-600">
                       {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
                     </p>
-                    <p className="font-display text-2xl font-bold text-ink">
+                    <p className="font-display text-2xl font-extrabold text-zinc-950">
                       ₹{booking.totalPrice.toLocaleString()}
                     </p>
                   </div>
@@ -211,7 +211,7 @@ export function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === booking.id}
                       onClick={() => void handleCancel(booking.id)}
-                      className="rounded-full border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-700 transition hover:border-rose-600 hover:bg-rose-600 hover:text-white disabled:opacity-50"
+                      className="rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-700 transition hover:border-rose-600 hover:bg-rose-600 hover:text-white disabled:opacity-50"
                     >
                       {cancellingId === booking.id ? 'Cancelling...' : 'Cancel Booking'}
                     </button>

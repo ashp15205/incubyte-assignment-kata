@@ -46,36 +46,36 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-110px)] max-w-[1240px] items-center justify-center border-x border-[#E5DEC9] bg-dot-subtle px-4 py-10">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-[#D8D0C1] bg-white shadow-xl md:grid-cols-12">
-        {/* Left Forest + Saffron Panel */}
-        <div className="bg-dot-forest flex flex-col justify-between p-8 text-cream-soft md:col-span-5">
+    <div className="mx-auto flex min-h-[calc(100vh-110px)] max-w-[1240px] items-center justify-center border-x border-zinc-200 bg-dot-grid px-4 py-10">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-zinc-950 bg-white shadow-[8px_8px_0px_0px_#2563EB] md:grid-cols-12">
+        {/* Left Cobalt Panel */}
+        <div className="flex flex-col justify-between bg-blue-600 p-8 text-white md:col-span-5">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-saffron-glow">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-100">
               KATA · काता // ACCESS
             </p>
             <div className="mt-5 flex items-baseline gap-2.5">
-              <h1 className="font-display text-3xl font-bold tracking-tight">Kata</h1>
-              <span className="font-hindi text-lg font-medium text-saffron-glow">काता</span>
+              <h1 className="font-display text-3xl font-extrabold tracking-tight">Kata</h1>
+              <span className="font-hindi text-lg font-semibold text-blue-100">काता</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-forest-soft/90">
+            <p className="mt-3 text-sm leading-relaxed text-blue-50">
               Sign in as an <strong className="text-white">Attendee</strong> to book passes, or as
-              an <strong className="text-saffron-glow">Organizer (Admin)</strong> to manage events
-              and seat inventory.
+              an <strong className="text-white">Organizer (Admin)</strong> to manage events and seat
+              inventory.
             </p>
           </div>
 
-          <div className="mt-8 space-y-2.5 border-t border-white/15 pt-5 text-xs text-forest-soft">
+          <div className="mt-8 space-y-2.5 border-t border-white/20 pt-5 text-xs text-blue-50">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-saffron-glow" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
               <span>Up to 10 tickets per guest per show</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-saffron-glow" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
               <span>Price-locked digital M-Ticket passes</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-saffron-glow" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
               <span className="font-hindi">सरल, पारदर्शी और विश्वसनीय बुकिंग</span>
             </div>
           </div>
@@ -83,7 +83,7 @@ export function AuthPage() {
 
         {/* Right Form Panel */}
         <div className="p-8 md:col-span-7">
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="text-xl font-extrabold text-zinc-950">
             {mode === 'login' ? 'Sign In · प्रवेश करें' : 'Create Account · नया खाता'}
           </h2>
           <p className="mt-0.5 text-sm text-zinc-500">
@@ -92,15 +92,15 @@ export function AuthPage() {
               : 'Register to reserve seats in seconds'}
           </p>
 
-          <div className="my-5 grid grid-cols-2 rounded-full border border-[#E5DEC9] bg-cream p-1">
+          <div className="my-5 grid grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-100 p-1">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError(null);
               }}
-              className={`rounded-full py-1.5 text-xs font-semibold transition ${
-                mode === 'login' ? 'bg-forest text-cream-soft' : 'text-zinc-600 hover:text-ink'
+              className={`rounded-lg py-1.5 text-xs font-bold transition ${
+                mode === 'login' ? 'bg-blue-600 text-white shadow-sm' : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Login
@@ -111,8 +111,10 @@ export function AuthPage() {
                 setMode('register');
                 setError(null);
               }}
-              className={`rounded-full py-1.5 text-xs font-semibold transition ${
-                mode === 'register' ? 'bg-forest text-cream-soft' : 'text-zinc-600 hover:text-ink'
+              className={`rounded-lg py-1.5 text-xs font-bold transition ${
+                mode === 'register'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Register
@@ -124,7 +126,7 @@ export function AuthPage() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+                  className="block text-xs font-bold uppercase tracking-wider text-zinc-700"
                 >
                   Full Name
                 </label>
@@ -135,7 +137,7 @@ export function AuthPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ashish Patil"
-                  className="mt-1 w-full rounded-xl border border-[#D8D0C1] bg-white px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             )}
@@ -143,7 +145,7 @@ export function AuthPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+                className="block text-xs font-bold uppercase tracking-wider text-zinc-700"
               >
                 Email Address
               </label>
@@ -154,14 +156,14 @@ export function AuthPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 w-full rounded-xl border border-[#D8D0C1] bg-white px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
+                className="block text-xs font-bold uppercase tracking-wider text-zinc-700"
               >
                 Password
               </label>
@@ -173,7 +175,7 @@ export function AuthPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1 w-full rounded-xl border border-[#D8D0C1] bg-white px-3.5 py-2.5 text-sm text-ink focus:border-forest focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
@@ -186,7 +188,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest py-2.5 text-sm font-semibold text-cream-soft transition hover:bg-forest-dark disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-950 bg-blue-600 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_0px_#09090B] transition hover:bg-blue-700 disabled:opacity-60"
             >
               <span>
                 {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
@@ -195,7 +197,7 @@ export function AuthPage() {
             </button>
           </form>
 
-          <div className="mt-6 rounded-2xl border border-[#E5DEC9] bg-saffron-soft p-3.5">
+          <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/70 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-700">
                 Quick Demo Accounts
@@ -204,14 +206,14 @@ export function AuthPage() {
                 <button
                   type="button"
                   onClick={() => fillDemo('user')}
-                  className="rounded-full border border-[#D8D0C1] bg-white px-3 py-1 font-mono text-xs font-medium text-ink hover:border-forest"
+                  className="rounded-lg border border-zinc-300 bg-white px-3 py-1 font-mono text-xs font-semibold text-zinc-900 hover:border-blue-600"
                 >
                   Fill User
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('admin')}
-                  className="rounded-full bg-forest px-3 py-1 font-mono text-xs font-medium text-cream-soft hover:bg-forest-dark"
+                  className="rounded-lg bg-blue-600 px-3 py-1 font-mono text-xs font-semibold text-white hover:bg-blue-700"
                 >
                   Fill Admin
                 </button>

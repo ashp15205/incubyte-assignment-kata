@@ -7,26 +7,28 @@ export function Navbar() {
   const location = useLocation();
 
   const navLinkClass = (path: string) =>
-    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
       location.pathname === path
-        ? 'bg-forest text-cream-soft'
-        : 'text-zinc-600 hover:bg-cream-sand hover:text-ink'
+        ? 'bg-blue-600 text-white shadow-sm'
+        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E5DEC9] bg-cream/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between border-x border-[#E5DEC9] px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between border-x border-zinc-200 px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-cream-soft">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-950 bg-blue-600 font-display text-sm font-extrabold text-white shadow-[2px_2px_0px_0px_#09090B]">
             k
           </span>
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-lg font-bold tracking-tight text-ink">Kata</span>
-            <span className="font-hindi text-xs font-semibold text-saffron">काता</span>
+            <span className="font-display text-lg font-extrabold tracking-tight text-zinc-950">
+              Kata
+            </span>
+            <span className="font-hindi text-xs font-bold text-blue-600">काता</span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 rounded-full border border-[#E5DEC9] bg-white/90 p-1">
+        <nav className="flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 p-1">
           <Link to="/" className={navLinkClass('/')}>
             <Home className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Home</span>
@@ -54,9 +56,9 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {user ? (
             <>
-              <div className="hidden border-r border-[#E5DEC9] pr-3 text-right sm:block">
-                <p className="text-xs font-semibold text-ink">{user.name}</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-forest">
+              <div className="hidden border-r border-zinc-200 pr-3 text-right sm:block">
+                <p className="text-xs font-bold text-zinc-950">{user.name}</p>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                   {user.role}
                 </p>
               </div>
@@ -64,7 +66,7 @@ export function Navbar() {
                 type="button"
                 onClick={logout}
                 aria-label="Logout"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D0C1] bg-white px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-forest hover:bg-forest hover:text-cream-soft"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Logout</span>
@@ -73,7 +75,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/auth"
-              className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-medium text-cream-soft transition hover:bg-forest-dark"
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950 bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white shadow-[2px_2px_0px_0px_#09090B] transition hover:bg-blue-700"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Sign In</span>

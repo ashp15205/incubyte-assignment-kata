@@ -4,32 +4,35 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"DM Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        sans: ['"Space Grotesk"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        mono: ['"Space Mono"', 'monospace'],
-        hindi: ['"Noto Sans Devanagari"', '"Space Grotesk"', 'sans-serif'],
+        sans: ['"Rethink Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        display: ['"Doto"', '"JetBrains Mono"', 'monospace'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        hindi: ['"Noto Sans Devanagari"', '"Rethink Sans"', 'sans-serif'],
       },
-      colors: {
-        cream: {
-          DEFAULT: '#FAF7F0',
-          soft: '#FFFFF4',
-          sand: '#F2ECE1',
+      keyframes: {
+        floatCard: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
-        forest: {
-          DEFAULT: '#034F46',
-          dark: '#023B34',
-          soft: '#E7F1EF',
+        scanSweep: {
+          '0%': { top: '8%', opacity: '0.2' },
+          '50%': { top: '86%', opacity: '1' },
+          '100%': { top: '8%', opacity: '0.2' },
         },
-        saffron: {
-          DEFAULT: '#D96B27',
-          soft: '#FDF1E8',
-          glow: '#F4A261',
+        marqueeScroll: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
-        lavender: {
-          DEFAULT: '#8D7CE4',
-          soft: '#F2EFFD',
+        shimmerSlide: {
+          '0%': { transform: 'translateX(-120%)' },
+          '100%': { transform: 'translateX(220%)' },
         },
-        ink: '#1A1A1A',
+      },
+      animation: {
+        'float-slow': 'floatCard 4.5s ease-in-out infinite',
+        'scan-sweep': 'scanSweep 2.8s ease-in-out infinite',
+        'marquee-scroll': 'marqueeScroll 28s linear infinite',
+        'shimmer-slide': 'shimmerSlide 3.2s ease-in-out infinite',
       },
     },
   },

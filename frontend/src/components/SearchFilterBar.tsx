@@ -59,15 +59,15 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
   const labelClass =
     'mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500';
   const inputClass =
-    'w-full rounded-xl border border-[#D8D0C1] bg-white px-3 py-2 text-sm text-ink placeholder-zinc-400 transition focus:border-forest focus:outline-none';
+    'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 placeholder-zinc-400 transition focus:border-blue-600 focus:outline-none';
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-[#E5DEC9] bg-white p-4 sm:p-5"
+      className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-[3px_3px_0px_0px_rgba(9,9,11,0.04)] sm:p-5"
     >
       {/* Category & City Quick Chips */}
-      <div className="mb-4 flex flex-col gap-2.5 border-b border-[#EFE9DC] pb-4">
+      <div className="mb-4 flex flex-col gap-2.5 border-b border-zinc-100 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {quickCategories.map((cat) => {
             const active = filters.category === cat.value;
@@ -76,10 +76,10 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
                 key={cat.value || 'all'}
                 type="button"
                 onClick={() => triggerFilter({ ...filters, category: cat.value })}
-                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                   active
-                    ? 'border-forest bg-forest text-cream-soft'
-                    : 'border-[#E5DEC9] bg-cream text-zinc-700 hover:border-forest/60'
+                    ? 'border-zinc-950 bg-blue-600 text-white shadow-[1.5px_1.5px_0px_0px_#09090B]'
+                    : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -91,7 +91,7 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
 
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="inline-flex items-center gap-1 pr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-            <MapPin className="h-3 w-3 text-saffron" />
+            <MapPin className="h-3 w-3 text-blue-600" />
             City:
           </span>
           {quickCities.map((city) => {
@@ -101,10 +101,10 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
                 key={city || 'all-cities'}
                 type="button"
                 onClick={() => triggerFilter({ ...filters, venue: city })}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                   active
-                    ? 'border-saffron bg-saffron-soft text-ink'
-                    : 'border-[#E5DEC9] bg-white text-zinc-600 hover:border-saffron/60'
+                    ? 'border-blue-600 bg-blue-50 text-blue-700'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-blue-400'
                 }`}
               >
                 {city || 'All Cities'}
@@ -197,7 +197,7 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
               aria-label="Start date"
               value={filters.startDate}
               onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-              className="rounded-xl border border-[#D8D0C1] bg-white px-2.5 py-1.5 text-sm text-ink focus:border-forest focus:outline-none"
+              className="rounded-xl border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
             />
           </div>
           <div>
@@ -210,7 +210,7 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
               aria-label="End date"
               value={filters.endDate}
               onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-              className="rounded-xl border border-[#D8D0C1] bg-white px-2.5 py-1.5 text-sm text-ink focus:border-forest focus:outline-none"
+              className="rounded-xl border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-950 focus:border-blue-600 focus:outline-none"
             />
           </div>
         </div>
@@ -219,14 +219,14 @@ export function SearchFilterBar({ onSearch, onReset }: SearchFilterBarProps) {
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D0C1] bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-ink"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-950"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2 text-xs font-semibold text-cream-soft transition hover:bg-forest-dark"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-950 bg-blue-600 px-5 py-2 text-xs font-bold text-white shadow-[2px_2px_0px_0px_#09090B] transition hover:bg-blue-700"
           >
             <Search className="h-3.5 w-3.5" />
             Search

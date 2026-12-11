@@ -25,7 +25,7 @@ export function AppRoutes() {
   const { token } = useAuth();
 
   return (
-    <div className="bg-dot-subtle flex min-h-screen flex-col text-ink">
+    <div className="bg-dot-grid flex min-h-screen flex-col text-zinc-950">
       <Navbar />
       <div className="flex-1">
         <Routes>
@@ -58,11 +58,11 @@ export function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
-      <footer className="border-t border-[#E5DEC9] bg-cream">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 border-x border-[#E5DEC9] px-6 py-4 text-xs text-zinc-600">
+      <footer className="border-t border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 border-x border-zinc-200 px-6 py-4 text-xs text-zinc-600">
           <div>
-            <span className="font-display font-bold text-ink">Kata</span> ·{' '}
-            <span className="font-hindi font-medium text-saffron">काता</span> — Event Ticket
+            <span className="font-display font-extrabold text-zinc-950">Kata</span> ·{' '}
+            <span className="font-hindi font-semibold text-blue-600">काता</span> — Event Ticket
             Booking System
           </div>
           <span className="font-mono text-[11px]">
