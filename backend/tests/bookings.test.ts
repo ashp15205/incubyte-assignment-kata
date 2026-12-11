@@ -143,36 +143,50 @@ describe('Bookings API (/api/events/:id/book, /add-seats, /api/bookings)', () =>
       expect(finalEvent?.seatsAvailable).toBe(4);
     });
 
-    it('enforces per-user max ticket cap (anti-scalping) and restores allowance on cancel', async () => {
+    it('enforces per-user per-event ticket cap (max 10) across multiple bookings and restores allowance on cancel', async () => {
       const { token: adminToken } = await createTestUser('admin');
       const { token: userToken } = await createTestUser('user');
       const event = await seedEvent(adminToken, { seatsAvailable: 50 });
 
+      // Single request > 10 is rejected
+      const tooMany = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 11 });
+      expect(tooMany.status).toBe(400);
+      expect(tooMany.body.error).toMatch(/limit|maximum|10/i);
+
+      // Book 6, then 4 (total 10 allowed)
       const first = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
         .send({ tickets: 6 });
       expect(first.status).toBe(201);
 
-      // 6 + 5 = 11 > 10 max per user per event
-      const overCap = await request(app)
+      const second = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 5 });
-      expect(overCap.status).toBe(400);
-      expect(overCap.body.error).toMatch(/limit|maximum|10/i);
+        .send({ tickets: 4 });
+      expect(second.status).toBe(201);
 
-      // Cancelling the first booking restores allowance
-      const cancelRes = await request(app)
-        .post(`/api/bookings/${first.body.id}/cancel`)
+      // 11th ticket for same user & event is rejected
+      const eleventh = await request(app)
+        .post(`/api/events/${event.id}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 1 });
+      expect(eleventh.status).toBe(400);
+      expect(eleventh.body.error).toMatch(/limit|maximum|10/i);
+
+      // Cancelling the 4-ticket booking restores allowance
+      await request(app)
+        .post(`/api/bookings/${second.body.id}/cancel`)
         .set('Authorization', `Bearer ${userToken}`);
-      expect(cancelRes.status).toBe(200);
 
-      const afterCancel = await request(app)
+      const retry = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${userToken}`)
-        .send({ tickets: 5 });
-      expect(afterCancel.status).toBe(201);
+        .send({ tickets: 3 });
+      expect(retry.status).toBe(201);
     });
   });
 
