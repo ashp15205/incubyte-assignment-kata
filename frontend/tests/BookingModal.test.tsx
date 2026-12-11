@@ -33,4 +33,26 @@ describe('BookingModal', () => {
     await user.click(screen.getByRole('button', { name: /confirm booking/i }));
     expect(onConfirm).toHaveBeenCalledWith('ev-2', 3);
   });
+
+  it('shows validation error when requested tickets exceed available seats or are invalid', async () => {
+    const onConfirm = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+
+    render(<BookingModal event={sampleEvent} onClose={vi.fn()} onConfirm={onConfirm} />);
+
+    const input = screen.getByLabelText(/number of tickets/i);
+    await user.clear(input);
+    await user.type(input, '15');
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+
+    expect(screen.getByText(/only 10 seats available/i)).toBeInTheDocument();
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    await user.clear(input);
+    await user.type(input, '0');
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+
+    expect(screen.getByText(/whole number of at least 1/i)).toBeInTheDocument();
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
 });

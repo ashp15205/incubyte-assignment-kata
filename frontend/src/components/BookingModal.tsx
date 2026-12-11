@@ -13,15 +13,29 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const tickets = Math.max(1, parseInt(ticketsInput, 10) || 1);
-  const total = (event.ticketPrice * tickets).toFixed(2);
+  const parsedTickets = Number(ticketsInput);
+  const validPreviewCount =
+    ticketsInput.trim() !== '' && Number.isInteger(parsedTickets) && parsedTickets >= 1
+      ? parsedTickets
+      : 0;
+  const total = (event.ticketPrice * validPreviewCount).toFixed(2);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (ticketsInput.trim() === '' || !Number.isInteger(parsedTickets) || parsedTickets < 1) {
+      setError('Please enter a whole number of at least 1 ticket');
+      return;
+    }
+    if (parsedTickets > event.seatsAvailable) {
+      setError(`Only ${event.seatsAvailable} seats available`);
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await onConfirm(event.id, tickets);
+      await onConfirm(event.id, parsedTickets);
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Booking failed');
@@ -51,7 +65,7 @@ export function BookingModal({ event, onClose, onConfirm }: BookingModalProps) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
           <div>
             <label htmlFor="ticket-count" className="block text-sm font-medium text-slate-300">
               Number of Tickets (Max {event.seatsAvailable})
