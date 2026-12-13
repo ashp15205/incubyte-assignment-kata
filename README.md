@@ -11,7 +11,7 @@
 
 **Kata · काटा (अभ्यास)** is a full-stack Event Ticket Booking platform engineered with **Red-Green-Refactor TDD**, **SOLID layered TypeScript**, **atomic database transactions**, and an editorial **Electric Cobalt (`#2563EB`) · White · Jet Black** dot-matrix UI.
 
-[Architecture](#-architecture--solid-design) · [Key Engineering Decisions](#-product-decisions--edge-cases-resolved) · [Quick Start](#-local-setup) · [API Reference](#-api-endpoints) · [Screenshots](#-screenshots) · [Test Report](./TEST_REPORT.md)
+[Screenshots](#screenshots) · [Architecture](#architecture--solid-design) · [Key Engineering Decisions](#product-decisions--edge-cases-resolved) · [Quick Start](#local-setup) · [API Reference](#api-endpoints) · [Test Report](./TEST_REPORT.md)
 
 </div>
 
@@ -33,6 +33,39 @@
 - **Backend:** Node.js 20+, TypeScript, Express, Prisma ORM (SQLite), Zod, `jsonwebtoken`, `bcryptjs`
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, `qrcode.react`, Lucide Icons (`Space Grotesk`, `DM Sans`, `Space Mono`, `Noto Sans Devanagari`)
 - **Testing & CI:** Vitest, Supertest, React Testing Library, GitHub Actions
+
+---
+
+
+## Screenshots
+
+### Attendee Experience
+
+| Homepage (`/`) | Login & Registration (`/auth`) |
+| :---: | :---: |
+| ![Kata Homepage](./screenshots/01-homepage.png) | ![Login and Registration](./screenshots/06-login-register.png) |
+
+| Events Dashboard (`/events`) | Filtered Category & City Search (`/events`) |
+| :---: | :---: |
+| ![Events Dashboard](./screenshots/02-events-dashboard.png) | ![Filtered Category and City Search](./screenshots/07-events-filtered-search.png) |
+
+| Atomic Booking Modal | My Bookings & Scannable QR Pass (`/bookings`) |
+| :---: | :---: |
+| ![Booking Modal](./screenshots/03-booking-modal.png) | ![My Bookings & M-Ticket QR Pass Modal](./screenshots/04-my-bookings-qr.png) |
+
+| Cancel Booking Confirmation (`/bookings`) |
+| :---: |
+| ![Cancel Booking Confirmation Modal](./screenshots/08-cancel-booking-modal.png) |
+
+### Organizer Console
+
+| Admin Console (`/admin`) | Seat Allocation Confirmation (`/admin`) |
+| :---: | :---: |
+| ![Admin Console](./screenshots/05-admin-console.png) | ![Admin Seat Allocation Confirmation](./screenshots/09-admin-add-seats-modal.png) |
+
+| Delete Event Confirmation (`/admin`) |
+| :---: |
+| ![Admin Delete Event Confirmation](./screenshots/10-admin-delete-modal.png) |
 
 ---
 
@@ -176,38 +209,6 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the complete **48-test** breakdown (`
 | `POST` | `/api/events/:id/add-seats` | Admin | Add seat inventory to an event |
 | `GET` | `/api/bookings/me` | Authenticated | List logged-in user's bookings |
 | `POST` | `/api/bookings/:id/cancel` | Authenticated (Owner) | Cancel a confirmed booking before event start |
-
----
-
-## Screenshots
-
-### Attendee Experience
-
-| Homepage (`/`) | Login & Registration (`/auth`) |
-| :---: | :---: |
-| ![Kata Homepage](./screenshots/01-homepage.png) | ![Login and Registration](./screenshots/06-login-register.png) |
-
-| Events Dashboard (`/events`) | Filtered Category & City Search (`/events`) |
-| :---: | :---: |
-| ![Events Dashboard](./screenshots/02-events-dashboard.png) | ![Filtered Category and City Search](./screenshots/07-events-filtered-search.png) |
-
-| Atomic Booking Modal | My Bookings & Scannable QR Pass (`/bookings`) |
-| :---: | :---: |
-| ![Booking Modal](./screenshots/03-booking-modal.png) | ![My Bookings & M-Ticket QR Pass Modal](./screenshots/04-my-bookings-qr.png) |
-
-| Cancel Booking Confirmation (`/bookings`) |
-| :---: |
-| ![Cancel Booking Confirmation Modal](./screenshots/08-cancel-booking-modal.png) |
-
-### Organizer Console
-
-| Admin Console (`/admin`) | Seat Allocation Confirmation (`/admin`) |
-| :---: | :---: |
-| ![Admin Console](./screenshots/05-admin-console.png) | ![Admin Seat Allocation Confirmation](./screenshots/09-admin-add-seats-modal.png) |
-
-| Delete Event Confirmation (`/admin`) |
-| :---: |
-| ![Admin Delete Event Confirmation](./screenshots/10-admin-delete-modal.png) |
 
 ---
 
